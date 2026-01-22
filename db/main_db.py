@@ -26,6 +26,15 @@ def add_note(note):
     return note_id, created_date
 
 
+def get_notes():
+    conn = sqlite3.connect(path_db)
+    cursor = conn.cursor()
+    cursor.execute(sql_queries.select_note)
+    notes = cursor.fetchall()
+    conn.close()
+    return notes
+
+
 def update_note(note_id, new_note):
     conn = sqlite3.connect(path_db)
     cursor = conn.cursor()
@@ -34,9 +43,25 @@ def update_note(note_id, new_note):
     conn.close()
 
 
+def update_completed(note_id, completed):
+    conn = sqlite3.connect(path_db)
+    cursor = conn.cursor()
+    cursor.execute(sql_queries.update_completed, (completed, note_id))
+    conn.commit()
+    conn.close()
+
+
 def delete_note(note_id):
     conn = sqlite3.connect(path_db)
     cursor = conn.cursor()
     cursor.execute(sql_queries.delete_note, (note_id,))
+    conn.commit()
+    conn.close()
+
+
+def delete_completed_notes():
+    conn = sqlite3.connect(path_db)
+    cursor = conn.cursor()
+    cursor.execute(sql_queries.delete_completed)
     conn.commit()
     conn.close()
