@@ -1,0 +1,5615 @@
+from ast import main
+from itertools import product
+from math import factorial
+from operator import truediv
+from tabnanny import process_tokens
+from tkinter.font import names  #Урок A-1: Волшебный мир Объектов. Создаём своих первых роботов!
+
+
+
+# Представь, что ты волшебник, который может создавать любые предметы. Допустим, ты хочешь создать армию роботов.
+# У каждого робота есть:
+# Имя (например, "R2-D2" или "Валл-И").
+# Цвет (серебристый, синий).
+# Уровень заряда (в процентах).
+# Умения (умеет летать, умеет говорить, умеет убирать).
+# В программировании такой "чертёж" или "рецепт" для создания робота называется Класс.
+# Класс — это просто чертёж, инструкция. Сам по себе он ничего не делает, как рецепт пирога на бумаге.
+# Объект (или Экземпляр) — это уже настоящий робот, которого ты создал по этому чертежу.
+# Как настоящий, только что испечённый пирог по рецепту.
+# Атрибуты — это характеристики объекта (имя, цвет, заряд). Как "паспорт" робота.
+# Методы — это действия, которые объект может выполнять (летать, говорить). Как "команды" для робота.
+# Пример в коде (Python):
+# Давай создадим класс для нашего робота.
+#
+# # Это наш чертёж (Класс) под названием "Robot"
+# class Robot:
+#     # Это специальный метод-конструктор. Он вызывается, когда мы "рождаем" нового робота.
+#     # 'self' - это волшебное слово, которое означает "сам объект" (сам робот).
+#     def __init__(self, name, color, battery=100):
+#         # Создаём атрибуты (характеристики) для нашего робота.
+#         self.name = name
+#         self.color = color
+#         self.battery = battery
+#
+#     # Это метод (действие) "представиться"
+#     def introduce(self):
+#         print(f"Привет! Я робот по имени {self.name}. Мой цвет {self.color}. Заряд: {self.battery}%.")
+#
+#     # Это метод (действие) "летать"
+#     def fly(self):
+#         if self.battery >= 10:
+#             print(f"{self.name}: Вжух! Я лечу!")
+#             self.battery -= 10 # Тратим заряд на полёт
+#             print(f"Осталось заряда: {self.battery}%")
+#         else:
+#             print(f"{self.name}: Батарея разряжена! Не могу летать.")
+#
+#     # Метод "подзарядиться"
+#     def charge(self):
+#         self.battery = 100
+#         print(f"{self.name}: Заряжен на 100%!")
+# Теперь давай создадим двух настоящих роботов (объектов) по нашему чертежу!
+#
+# # Создаём первого робота
+# robot1 = Robot("Валл-И", "жёлтый", 50)
+# # Создаём второго робота
+# robot2 = Robot("Ева", "белый")
+#
+# # Дадим команды нашим роботам
+# robot1.introduce() # Выведет: Привет! Я робот по имени Валл-И. Мой цвет жёлтый. Заряд: 50%.
+# robot2.introduce() # Выведет: Привет! Я робот по имени Ева. Мой цвет белый. Заряд: 100%.
+# robot1.fly() # Валл-И полетит и потратит 10% заряда
+# robot2.fly() # Ева полетит и потратит 10% заряда
+#
+# robot1.charge() # Валл-И зарядится
+# Наследование: Создаём особенного робота-воина!
+# Теперь представим, что нам нужен не просто робот, а Робот-Воин. У него есть всё то же самое, что и у обычного робота, но ещё есть оружие и он умеет атаковать.
+# Зачем заново писать весь чертёж? Мы можем его унаследовать! Это как сказать: "Создай нового робота, который будет таким же, как обычный робот, но добавь ему вот эти новые фишки".
+#
+# # Класс RobotWarrior наследуется от класса Robot
+# class RobotWarrior(Robot): # В скобках указываем, от кого наследуемся
+#     def __init__(self, name, color, weapon, battery=100):
+#         # super() - это обращение к родительскому классу (Robot).
+#         # Мы вызываем конструктор родителя, чтобы задать name, color и battery.
+#         super().__init__(name, color, battery)
+#         # Добавляем НОВЫЙ атрибут, которого не было у родителя.
+#         self.weapon = weapon
+#
+#     # Добавляем НОВЫЙ метод.
+#     def attack(self):
+#         if self.battery >= 20:
+#             print(f"{self.name} атакует с помощью {self.weapon}!")
+#             self.battery -= 20
+#         else:
+#             print(f"{self.name}: Недостаточно энергии для атаки!")
+#
+# # Создаём робота-воина
+# warrior = RobotWarrior("Терминатор", "чёрный", "лазерная пушка")
+# warrior.introduce() # Этот метод он унаследовал от Robot!
+# warrior.attack()    # А этот метод его собственный!
+# Что произошло?
+# RobotWarrior — это дочерний класс (ребёнок).
+# Robot — это родительский класс (родитель).
+# Дочерний класс получает (наследует) все атрибуты и методы родителя.
+# Дочерний класс может добавлять свои собственные атрибуты и методы.
+
+
+
+                           #⭐ УРОК 1. ООП Часть 1 ⭐
+
+      #A-2. Основы ООП, классы, объекты, атрибуты, методы, __init__, принцип Наследования
+
+# Я объясняю просто, как ребёнку, но подробно как сильному программисту.
+#  Что такое ООП?
+# Представь, что программирование = создание “вещей”.
+# ООП — это способ создавать эти “вещи” в твоём коде.
+# Вещи = объекты
+# Шаблон, чертёж вещи = класс
+# Например:
+# 🛠 Класс = «План» телефона
+# 📱 Объект = настоящий телефон в твоей руке
+# (и можно сделать много одинаковых телефонов)
+
+
+
+
+                       # 🔥 C-1. Что такое КЛАСС?
+# Класс — это чертёж.
+# Каждый класс описывает:
+#
+# какие у объекта будут данные (атрибуты)
+#
+# что объект умеет делать (методы)
+#
+# Пример самого простого класса:
+#
+# class Person:
+#     pass
+#
+# Пока он пустой, но это уже класс.
+
+
+
+
+                       # 🔥 C-2. Что такое ОБЪЕКТ?
+#
+# Объект — это экземпляр класса, реальный экземпляр.
+#
+# p1 = Person()
+# p2 = Person()
+#
+# У тебя есть 1 форма для печенья (класс)
+# и ты делаешь 100 печений (объектов).
+
+
+
+
+
+                         # 🔥 D-1. Что такое __init__ — конструктор
+# Когда объект создаётся — запускается __init__.
+# Он позволяет “дать характеристики” объекту.
+#
+# Пример:
+# class Person:
+#     def __init__(self, name, age):
+#         self.name = name    # атрибут
+#         self.age = age      # атрибут
+#
+# Теперь можно создавать людей:
+#
+# p1 = Person("Файиздин", 20)
+# p2 = Person("Абдухалил", 25)
+
+
+
+
+                        #🔥 D-2. Что такое АТРИБУТЫ?
+# Атрибуты — это переменные внутри объекта.
+
+# Пример:
+# class Car:
+#     def __init__(self, brand, year):
+#         self.brand = brand
+#         self.year = year
+#
+# Создаём объект:
+# c = Car("BMW", 2020)
+# print(c.brand)     # BMW
+# print(c.year)      # 2020
+#
+
+
+
+
+
+                    # 🔥 E-1. Что такое МЕТОДЫ?
+# Метод — это функция внутри класса.
+# class Car:
+#     def start(self):
+#         print("Машина заводится...")
+#
+# Чтобы вызвать метод:
+# car = Car()
+# car.start()
+
+
+
+
+
+
+                        #🔥 E-2. Пример класса целиком
+# class Car:
+#     def __init__(self, brand, year):
+#         self.brand = brand
+#         self.year = year
+#
+#     def start(self):
+#         print(f"{self.brand} заводится...")
+
+
+
+
+
+
+
+
+                   #🔥 F-1. Наследование — один из важнейших принципов ООП
+# Оно означает:
+# ➡️ Можно создать класс
+# ➡️ И другой класс может взять от него все свойства
+# Например:
+# Есть класс Animal
+# От него наследуются Cat и Dog
+#
+# class Animal:
+#     def sound(self):
+#         print("Какой-то звук")
+#
+# class Cat(Animal):
+#     def sound(self):
+#         print("Мяу")
+#
+# class Dog(Animal):
+#     def sound(self):
+#         print("Гав")
+#
+# Cat и Dog — “дети” Animal.
+# Почему это удобно?
+# Потому что:
+# можно легко расширять
+# можно переопределять методы
+# меньше писать код
+#
+# 🔥 Большой пример Уровень: Джуниор Developer
+# class Human:
+#     def __init__(self, name, job):
+#         self.name = name
+#         self.job = job
+#
+#     def info(self):
+#         print(f"Имя: {self.name}, профессия: {self.job}")
+#
+# class Programmer(Human):
+#     def code(self):
+#         print(f"{self.name} пишет код...")
+#
+# class Doctor(Human):
+#     def heal(self):
+#         print(f"{self.name} лечит людей...")
+#
+# Использование:
+#
+# p = Programmer("Файиздин", "Backend")
+# d = Doctor("Абдухалил", "Хирург")
+#
+# p.info()   # Имя: Файиздин, профессия: Backend
+# p.code()   # Файиздин пишет код
+#
+# d.info()
+# d.heal()
+
+
+
+
+                                        #---HOMEWORK---#
+
+                                  #HOMEWORK A-1:
+# class Car:
+#      def __init__(self, model, year):
+#       self.model = model
+#       self.year = year
+#
+#
+#
+#      def start(self):
+#         print('Car Start: ')
+#
+# car_mersedes = Car(model='Mercedes', year=2020)
+# car_bmw = Car(model='BMW', year=2020)
+# print(car_mersedes)
+# print(car_mersedes.model, car_mersedes.year)
+# car_mersedes.start()
+# print(car_bmw)
+# print(car_bmw.model, car_bmw.year)
+# car_bmw.start()
+#
+#
+#
+#
+#                                 #HOMEWORK A-2:
+# class ElitaCar(Car):
+#     def charge(self):
+#         print('Машина зарежяется')
+#
+# supra = ElitaCar(model='Supra', year=2018)
+# supra.charge()
+# print(supra)
+
+
+
+                                    #HOMEWORK B-1:
+# class Robot:
+#     def __init__(self, name, color, battery):
+#         self.name = name
+#         self.color = color
+#         self.battery = battery
+#
+# robot1 = Robot(name="Gpt", color="white", battery=90)
+# print("Robot1:", robot1.name, robot1.color, robot1.battery)
+# robot2 = Robot(name="Deepsek", color="blue", battery=85)
+# print("Robot2:", robot2.name, robot2.color, robot2.battery)
+# robot3 = Robot(name="Gemini", color="black", battery=80)
+# print("Robot3:", robot3.name, robot3.color, robot3.battery)
+
+
+
+
+                                    #HOMEWORK B-2:
+# class Cat:
+#     def __init__(self, name, age, color):
+#         self.name = name
+#         self.age = age
+#         self.color = color
+#
+#     def meow(self):
+#         print(f'meeoow {self.name}')
+#
+#     def scratch(self):
+#         print(f'scratch {self.name} 4-5 day.')
+#
+#     def sleep(self):
+#         print(f'sleep {self.name} 9 night.')
+#
+#
+# Misha = Cat('Misha', 4, 'blue')
+# print("Cat:", Misha.name, Misha.age, Misha.color)
+# Misha.meow()
+# Misha.scratch()
+# Misha.sleep()
+
+
+
+                                #HOMEWORK B-3:
+# class RobotCleaner:
+#     def __init__(self, name, color, trash_bog_size):
+#         self.name = name
+#         self.color = color
+#         self.trash_bog_size = trash_bog_size
+#
+#     def clean_room(self):
+#         print(f'{self.name} cleaned')
+#
+#
+# Claud = RobotCleaner("Claud", "white", 90)
+# print("RobotCleaner:", Claud.name, Claud.color, Claud.trash_bog_size)
+# Claud.clean_room()
+
+
+
+
+
+
+#----------------------------------------------------------------------------------------------
+#---------------------------------------------------------------------------------------------
+
+
+
+               #⭐ УРОК 2 — ООП Часть 2 ⭐ Инкапсуляция, Полиморфизм
+                    # Урок 2: Секреты, Перевоплощения и Умные Переключатели
+# Объясняю, как для ребёнка:
+# В прошлый раз мы научились создавать роботов.
+# Но что, если наш робот хранит секретные данные?
+# Или если у нас есть волшебный пульт, которым можно управлять и телевизором, и роботом, и стиральной машиной одной кнопкой?
+# Сегодня мы изучим три суперсилы программирования!
+
+
+                    #A-1: Инкапсуляция (Сокрытие данных или "Секретный сейф")
+# Представь, что у твоего робота есть секретная заводская настройка — серийный номер.
+# Его нельзя менять просто так, и не каждый должен его видеть.
+# Мы спрячем его в "сейф" внутри робота.
+#
+# Public (Публичный) — как имя робота. Все могут его видеть и менять.
+# Protected (Защищённый) — с одной чёрточкой _.
+# Как папка с надписью "Не трогать, но если очень надо — можно". Это намёк для программистов.
+# Private (Приватный) — с двумя чёрточками __.
+# Настоящий сейф! К нему нельзя обратиться напрямую снаружи класса.
+
+# Пример:
+# class SecureRobot:
+#     def __init__(self, name, secret_number):
+#         self.name = name                 # Публичный атрибут (все видят)
+#         self._password = "12345"         # Защищённый (условно приватный)
+#         self.__serial_number = secret_number # Приватный (настоящий сейф!)
+#
+#     def tell_secret(self):
+#         # Правильно: доступ к приватному атрибуту ВНУТРИ класса
+#         print(f"Мой секретный номер... шепотом: {self.__serial_number}")
+#
+#     # Геттер (get - получить) - метод чтобы ПОСМОТРЕТЬ приватный атрибут
+#     def get_serial(self):
+#         return self.__serial_number
+#
+#     # Сеттер (set - установить) - метод чтобы ИЗМЕНИТЬ приватный атрибут с проверкой
+#     def set_serial(self, new_number):
+#         if len(str(new_number)) == 10: # Проверяем, что номер из 10 цифр
+#             self.__serial_number = new_number
+#             print("Номер успешно изменён!")
+#         else:
+#             print("Ошибка! Серийный номер должен быть из 10 цифр.")
+#
+# # Создаём робота
+# bot = SecureRobot("Секретчик", 9876543210)
+#
+# print(bot.name)          # Работает: "Секретчик"
+# print(bot._password)     # Работает, но так делать нежелательно: "12345"
+# # print(bot.__serial_number) # ОШИБКА! Нельзя обратиться напрямую!
+#
+# bot.tell_secret() # Работает: робот сам говорит свой номер
+#
+# # Используем геттер и сеттер
+# print(f"Узнаю номер через геттер: {bot.get_serial()}") # Узнали
+# bot.set_serial(1234567890) # Успешно изменили
+# bot.set_serial(123)        # Ошибка! Не прошло проверку
+#
+# Зачем это нужно?
+# Чтобы защитить важные данные от случайного изменения и контролировать, как с ними взаимодействуют.
+
+
+
+
+                #🔥A-2. Инкапсуляция — простое объяснение
+# Инкапсуляция = спрятать важные данные, чтобы их никто не сломал.
+# Например:
+# в банке нельзя напрямую менять баланс
+# в машине нельзя напрямую крутить параметры двигателя
+# во многих программах есть “доступ только через методы”
+# В Python мы прячем данные, добавляя:
+# _protected — защищённый (рекомендация “не трогай руками”)
+# __private — полностью скрытый (реально спрятан)
+#
+# 💡 Пример 1: скрываем приватный баланс банка
+# class BankAccount:
+#     def __init__(self, balance):
+#         self.__balance = balance   # приватная переменная
+#
+#     def deposit(self, amount):
+#         self.__balance += amount
+#
+#     def get_balance(self):
+#         return self.__balance
+#
+# Попробуй:
+# acc = BankAccount(1000)
+# acc.deposit(500)
+# print(acc.get_balance())   # 1500
+#
+# Если ты попытаешься сделать:
+# acc.__balance = 999999
+#
+# Это НЕ изменит приватный баланс, так как он скрыт.
+# 💡 Пример 2: защищённые атрибуты
+# class User:
+#     def __init__(self, name):
+#         self._name = name  # защищённый
+#
+# Это как знак:
+# “Можно использовать, но аккуратно!”
+# 🔥 Почему инкапсуляция важна?
+# Потому что:
+# защищает данные
+# предотвращает ошибки
+# делает код профессиональным
+# делает проект безопаснее
+# Все реальные приложения используют инкапсуляцию.
+
+
+
+
+
+            #B-1: Полиморфизм (Одна кнопка — много действий или "Волшебный пульт")
+# Слово "полиморфизм" звучит сложно, но смысл прост: "Одна форма — много действий".
+# У тебя есть пульт с кнопкой "Включить".
+# Нажал на телевизоре — телевизор включился.
+# Нажал на роботе — робот проснулся.
+# Нажал на машине — машина завелась.
+# Кнопка одна, а результат разный! В программировании это значит,
+# что одинаковые имена методов могут делать разное для разных объектов.
+#
+# Пример 1: Разные классы, один метод
+# class TV:
+#     def turn_on(self):
+#         print("Телевизор: показываю мультики!")
+#
+# class Robot:
+#     def turn_on(self):
+#         print("Робот: Здравствуйте, я готов к работе!")
+#
+# class Car:
+#     def turn_on(self):
+#         print("Машина: Врум-врум! Завелась!")
+#
+# # Создаём объекты
+# my_tv = TV()
+# my_robot = Robot()
+# my_car = Car()
+#
+# # Волшебный пульт (один и тот же метод для всех)
+# for device in [my_tv, my_robot, my_car]:
+#     device.turn_on() # Одна команда, разные результаты!
+#
+# Пример 2: Полиморфизм в наследовании (Переопределение методов)
+# Робот-уборщик при полёте может подметать!
+#
+# class Robot:
+#     def action(self):
+#         print("Робот: Я просто двигаюсь.")
+#
+# class RobotCleaner(Robot):
+#     # Переопределяем метод родителя!
+#     def action(self):
+#         print("Робот-уборщик: Летаю и подметаю пол! Вжух-ш-ш-ш")
+#
+# class RobotWarrior(Robot):
+#     # Тоже переопределяем!
+#     def action(self):
+#         print("Робот-воин: Летаю и ищу цель! Трах-бабах!")
+#
+# # Создаём список разных роботов
+# robots = [Robot(), RobotCleaner(), RobotWarrior()]
+#
+# for r in robots:
+#     r.action() # Вызовется СВОЙ метод для каждого типа робота!
+
+
+
+
+
+                        #🔥 2. Полиморфизм — простое объяснение
+# Полиморфизм = одно и то же действие → разный результат
+# Примеры из жизни:
+# ты говоришь “Ешь” → кошка ест по-кошачьи, собака по-собачьи
+# “Пой” → птицы поют по-разному
+# “Запусти” → разные машины запускаются по-разному
+#
+# 💡 Пример 1: разные животные дают разные звуки
+# class Animal:
+#     def sound(self):
+#         pass
+#
+# class Cat(Animal):
+#     def sound(self):
+#         print("Мяу")
+#
+# class Dog(Animal):
+#     def sound(self):
+#         print("Гав")
+#
+# class Cow(Animal):
+#     def sound(self):
+#         print("Мууу")
+#
+# Использование:
+#
+# animals = [Cat(), Dog(), Cow()]
+# for a in animals:
+#     a.sound()
+#
+# Результат:
+# Мяу
+# Гав
+# Мууу
+#
+# Один метод → три разных результата.
+#
+# 💡 Пример 2: полиморфизм в реальной жизни
+# class Payment:
+#     def pay(self):
+#         pass
+#
+# class CardPayment(Payment):
+#     def pay(self):
+#         print("Оплата картой")
+#
+# class CashPayment(Payment):
+#     def pay(self):
+#         print("Оплата наличными")
+#
+# class CryptoPayment(Payment):
+#     def pay(self):
+#         print("Оплата криптовалютой")
+
+
+
+
+                        #🔥C-1. Полиморфизм + Инкапсуляция вместе
+# Очень частая комбинация:
+# class Phone:
+#     def __init__(self, model):
+#         self.__model = model  # скрытый атрибут
+#
+#     def get_model(self):
+#         return self.__model
+#
+# class Samsung(Phone):
+#     def ring(self):
+#         print("Samsung звонит - тин дин")
+#
+# class IPhone(Phone):
+#     def ring(self):
+#         print("iPhone звонит - тын тын")
+#
+
+
+                         #🔥C-2. Немного более сложный реальный пример
+# 🎯 Класс-родитель: Worker
+# 🎯 Дети: Programmer и Designer
+# class Worker:
+#     def __init__(self, name, salary):
+#         self.__salary = salary  # скрыто
+#
+#         self.name = name
+#
+#     def get_salary(self):
+#         return self.__salary
+#
+#     def work(self):
+#         pass
+#
+# Дочерние классы:
+# class Programmer(Worker):
+#     def work(self):
+#         print(f"{self.name} пишет код")
+#
+#
+# class Designer(Worker):
+#     def work(self):
+#         print(f"{self.name} рисует дизайн")
+#
+# Использование:
+# workers = [
+#     Programmer("Файиздин", 500),
+#     Designer("Абдухалил", 450)
+# ]
+#
+# for w in workers:
+#     w.work()
+
+
+
+                                # 🎯 УРОВЕНЬ: Middle Developer
+                                # Полиморфизм используется:
+                                # в фреймворках
+                                # в Django
+                                # в Flask
+                                # при работе с API
+                                # в обработке событий
+                                # в написании моделей данных
+                                # Это профессиональный навык.
+
+
+
+                                    #---HOMEWORK---#
+
+                                   #HOMEWRK A-1:
+# class SecretAgent:
+#     def __init__(self, name, real_name, secret_name):
+#         self.name = name
+#         self.real_name = real_name
+#         self.secret_name = secret_name
+#         self.__mission_count = 0
+#
+#
+#
+#     def complete_mission(self):
+#         self.__mission_count += 1
+#         print('Alinur')
+#
+#     def get_mission_count(self):
+#         return self.__mission_count
+#
+#     def set_real_name(self, new_name):
+#         if "Alinur" in new_name.strip():
+#             self.real_name = new_name
+#             print("Настоящее имя успешно изменено.")
+#         else:
+#             print("Ошибка: введите имя и фамилию через пробел.")
+#
+#
+#
+# agent = SecretAgent("Alinur", "Robert", "Asik")
+# print("Agent007:", agent.name, agent.real_name, agent.secret_name)
+#
+# agent.complete_mission()
+# agent.get_mission_count()
+# agent.set_real_name(agent.real_name)
+
+
+
+
+
+
+                                    #HOMEWRK A-2:
+# class Animal:
+#     def __init__(self, __energy):
+#         self.__energy = 100
+#
+#     def get_energy(self):
+#         return self.__energy
+#
+#
+#     def sound(self):
+#         print('MYAW')
+#
+#
+# Cat = Animal('')
+# print(Cat.get_energy())
+# Cat.sound()
+
+
+
+                                        #HOMEWRK A-3:
+# class Animal:
+#     def __init__(self, name):
+#         self.name = name
+#
+# class Cat(Animal):
+#     def sound(self):
+#         print("MYAW")
+#
+
+# class Dog(Animal):
+#     def sound(self):
+#         print("WOW")
+#
+#
+# class Cow(Animal):
+#     def sound(self):
+#         print("MUU")
+#
+# Elza = Cat("")
+# Elza.sound()
+#
+# Reks = Dog("")
+# Reks.sound()
+#
+# Marusya = Cow("")
+# Marusya.sound()
+#
+# animals = [Cat(''), Dog(''), Cow('')]
+#
+# for animal in animals:
+#     animal.sound()
+
+
+
+
+                                        #HOMEWRK A-4:
+# class Calculator:
+#     def calculate(self, a, b):
+#         return 0
+#
+# class Adder(Calculator):
+#     def calculate(self, a, b):
+#         return a + b
+#
+#
+# class Multiplier(Calculator):
+#     def calculate(self, a, b):
+#         return a * b
+#
+# class Subtracter(Calculator):
+#     def calculate(self, a, b):
+#         return a - b
+#
+#
+#
+# calculators = [Adder(), Multiplier(), Subtracter()]
+#
+#
+# for calc in calculators:
+#     print(calc.calculate(10, 5))
+
+
+
+
+                                        #Homework A-5:
+# class BankAccount:
+#     def __init__(self):
+#         self.__balance = 0      # приватный атрибут
+#
+#     def deposit(self, amount):
+#         self.__balance += amount
+#         print(f"Пополнение: +{amount}")
+#
+#     def withdraw(self, amount):
+#         if amount <= self.__balance:
+#             self.__balance -= amount
+#             print(f"Снятие: -{amount}")
+#         else:
+#             print("❌ Недостаточно средств!")
+#
+#     def get_balance(self):
+#         return self.__balance
+#
+# # Проверка
+# account = BankAccount()
+#
+# account.deposit(1000)
+# print("Баланс:", account.get_balance())
+#
+# account.withdraw(500)
+# print("Баланс:", account.get_balance())
+#
+# account.withdraw(700)
+# print("Баланс:", account.get_balance())
+
+
+
+
+
+
+#--------------------------------------------------------------------------------------------
+#--------------------------------------------------------------------------------------------
+
+
+
+
+
+      #⭐ УРОК 3 — Магические, статические, классовые методы и множественное наследование ⭐
+                     # Урок 3: Магия, Статика и Множественные Родители
+
+# Объясняю, как для ребёнка:
+# Сегодня мы узнаем о магических методах,
+# которые позволяют твоим объектам вести себя как встроенные типы Python
+# (например, сравниваться, складываться, выводиться на печать).
+# Затем научимся создавать методы,
+# которые работают без создания объекта — статические и классовые.
+# И наконец, разберёмся, что делать,
+# если нашему роботу нужно унаследовать умения сразу от двух других роботов.
+
+
+                         #A - 1: Магические методы (Dunder Methods)
+
+# Магические методы начинаются и заканчиваются двумя подчёркиваниями: __метод__.
+# Они вызываются автоматически в определённых ситуациях. Это как волшебные слова для объектов.
+#
+# Примеры:
+# class MagicalRobot:
+#     def __init__(self, name, power):
+#         self.name = name
+#         self.power = power
+#
+#     # 1. __str__: вызывается при печати объекта print() или str()
+#     def __str__(self):
+#         return f"Магический робот {self.name} (сила: {self.power})"
+#
+#     # 2. __repr__: вызывается при выводе в консоли (более техническое представление)
+#     def __repr__(self):
+#         return f"MagicalRobot('{self.name}', {self.power})"
+#
+#     # 3. __eq__: вызывается при сравнении ==
+#     def __eq__(self, other):
+#         return self.power == other.power
+#
+#     # 4. __lt__: вызывается при сравнении < (less than)
+#     def __lt__(self, other):
+#         return self.power < other.power
+#
+#     # 5. __add__: вызывается при сложении +
+#     def __add__(self, other):
+#         # Создаём нового робота при сложении
+#         new_name = f"{self.name}+{other.name}"
+#         new_power = self.power + other.power
+#         return MagicalRobot(new_name, new_power)
+#
+# # Создаём роботов
+# robot1 = MagicalRobot("Титан", 100)
+# robot2 = MagicalRobot("Голиаф", 150)
+#
+# print(robot1)           # Автоматически вызывает __str__: "Магический робот Титан (сила: 100)"
+# print(repr(robot1))     # Автоматически вызывает __repr__: "MagicalRobot('Титан', 100)"
+#
+# print(robot1 == robot2) # False (100 != 150) - вызывает __eq__
+# print(robot1 < robot2)  # True (100 < 150) - вызывает __lt__
+#
+# # Теперь самое интересное - СЛОЖЕНИЕ роботов!
+# robot3 = robot1 + robot2  # Вызывает __add__
+# print(robot3)             # Магический робот Титан+Голиаф (сила: 250)
+
+
+
+                        #🔥A - 2. Магические методы — что это вообще такое?
+
+# Магические методы — это специальные методы с двойными подчёркиваниями:
+#
+# __init__
+# __str__
+# __len__
+# __add__
+#
+# Они автоматически вызываются Python’ом, а не тобой вручную.
+# ✅ Самый главный магический метод — __init__
+# Ты уже его знаешь — он вызывается при создании объекта:
+#
+# class Person:
+#     def __init__(self, name):
+#         self.name = name
+#
+# p = Person("Файиздин")   # тут автоматически вызывается __init__
+#
+#
+# ✅ Магический метод __str__ — как объект показывается как строка
+# Без __str__:
+#
+# class User:
+#     def __init__(self, name):
+#         self.name = name
+#
+# u = User("Файиздин")
+# print(u)
+#
+# Выведет что-то типа:
+#
+# <__main__.User object at 0x000001>
+#
+# ❌ Ничего не понятно.
+#
+# ✅ С __str__:
+#
+# class User:
+#     def __init__(self, name):
+#         self.name = name
+#
+#     def __str__(self):
+#         return f"Пользователь: {self.name}"
+#
+# u = User("Файиздин")
+# print(u)
+#
+# ✅ Вывод:
+# Пользователь: Файиздин
+#
+# ✅ Магический метод __len__
+# Позволяет использовать len() на объекте:
+#
+# class Basket:
+#     def __init__(self, items):
+#         self.items = items
+#
+#     def __len__(self):
+#         return len(self.items)
+#
+# b = Basket([1, 2, 3, 4])
+# print(len(b))   # 4
+#
+# 🔥 Вывод по магическим методам:
+# Они позволяют:
+# красиво выводить объект
+# управлять len()
+# управлять сложением объектов
+# управлять сравнением
+# делать объект как число, как строку и т.д.
+
+
+
+                        #B - 1: Статические и классовые методы
+# Иногда нам нужны методы, которые:
+# Не требуют создания объекта (работают на уровне класса)
+# Не имеют доступа к self (к конкретному объекту)
+#
+# class RobotFactory:
+#     # Атрибут класса - общий для ВСЕХ объектов этого класса
+#     total_robots_created = 0
+#     factory_name = "Галактическая фабрика роботов"
+#
+#     def __init__(self, name):
+#         self.name = name
+#         RobotFactory.total_robots_created += 1
+#
+#     # Обычный метод - работает с КОНКРЕТНЫМ объектом (self)
+#     def introduce(self):
+#         print(f"Я робот {self.name}")
+#
+#     # Классовый метод - работает с КЛАССОМ в целом (cls)
+#     # Может обращаться к атрибутам класса
+#     @classmethod
+#     def get_factory_info(cls):
+#         print(f"Фабрика: {cls.factory_name}")
+#         print(f"Всего создано роботов: {cls.total_robots_created}")
+#
+#     # Статический метод - не получает ни self, ни cls
+#     # Просто функция, "живущая" внутри класса для удобства
+#     @staticmethod
+#     def calculate_power(weight, speed):
+#         # Не зависит ни от объекта, ни от класса
+#         return weight * speed
+#
+# # Используем КЛАССОВЫЙ метод без создания объектов!
+# RobotFactory.get_factory_info()
+#
+# # Создаём роботов
+# r1 = RobotFactory("Робот-1")
+# r2 = RobotFactory("Робот-2")
+#
+# # Снова смотрим информацию - теперь создано 2 робота
+# RobotFactory.get_factory_info()
+#
+# # Используем СТАТИЧЕСКИЙ метод
+# power = RobotFactory.calculate_power(weight=100, speed=10)
+# print(f"Мощность: {power}")  # 1000
+#
+# # Можем вызывать статический метод и из объекта
+# print(r1.calculate_power(50, 20))  # 1000
+
+
+
+
+                           #🔥B - 2. Статические методы (@staticmethod)
+
+# Статический метод — это метод, который:
+# НЕ использует self
+# НЕ использует cls
+# просто логически относится к классу
+#
+# ✅ Пример очень простой:
+# class Math:
+#     @staticmethod
+#     def add(a, b):
+#         return a + b
+#
+# Вызов:
+#
+# print(Math.add(5, 3))   # 8
+#
+# 👉 Ты не создавал объект, а метод всё равно работает.
+#
+# ✅ Реальный пример:
+# class User:
+#     @staticmethod
+#     def is_adult(age):
+#         return age >= 18
+#
+# print(User.is_adult(20))   # True
+# print(User.is_adult(15))   # False
+
+
+             #C - 1: Множественное наследование(Робот - трансформер)
+# Что если нашему роботу нужно уметь  и летать(как робот - лётчик), и плавать(как робот - подводник)?
+# Можно наследоваться от двух классов сразу!
+#
+# class FlyingRobot:
+#     def __init__(self, max_altitude):
+#         self.max_altitude = max_altitude
+#
+#                  def fly(self):
+#                      print(f"Лечу на высоте {self.max_altitude} метров!")
+#
+#
+#              class SwimmingRobot:
+#                  def __init__(self, max_depth):
+#                      self.max_depth = max_depth
+#
+#                  def swim(self):
+#                      print(f"Плыву на глубине {self.max_depth} метров!")
+#
+#
+#              # Робот-трансформер наследует от ДВУХ родителей
+#              class TransformerRobot(FlyingRobot, SwimmingRobot):
+#                  def __init__(self, name, max_altitude, max_depth):
+#                      self.name = name
+#                      # Вызываем конструкторы родителей
+#                      FlyingRobot.__init__(self, max_altitude)
+#                      SwimmingRobot.__init__(self, max_depth)
+#
+#                  def transform_and_act(self):
+#                      print(f"{self.name} трансформируется!")
+#                      self.fly()  # Метод от FlyingRobot
+#                      self.swim()  # Метод от SwimmingRobot
+#
+#
+#              # Создаём трансформера
+#       optimus_prime = TransformerRobot("Оптимус Прайм", 1000, 500)
+#     optimus_prime.transform_and_act()
+#              # Оптимус Прайм трансформируется!
+#              # Лечу на высоте 1000 метров!
+#              # Плыву на глубине 500 метров!
+#
+#              # Важно: порядок наследования имеет значение!
+#              print(TransformerRobot.__mro__)  # Показывает порядок поиска методов
+# Проблема "ромбовидного наследования" и её решение(MRO - Method Resolution Order):
+# Python ищет методы в определённом порядке(слева направо в скобках наследования, затем вверх поиерархии).
+# Это предотвращает неоднозначност
+
+
+
+
+                            #🔥C - 1. Классовые методы (@classmethod)
+
+# Классовый метод:
+# работает с самим классом
+# принимает параметр cls
+# часто используется для счётчиков объектов
+#
+# ✅ Пример: считаем пользователей
+# class User:
+#     count = 0   # атрибут класса
+#
+#     def __init__(self, name):
+#         self.name = name
+#         User.count += 1
+#
+#     @classmethod
+#     def get_count(cls):
+#         return cls.count
+#
+#
+# Использование:
+#
+# u1 = User("Файиздин")
+# u2 = User("Абдухалил")
+# print(User.get_count())  # 2
+#
+# ✅ Отличие:
+# Тип метода	Использует
+# Обычный	self
+# Статический	ничего
+# Классовый	cls
+
+
+
+
+
+                            #🔥D - 1. Множественное наследование
+
+# Это когда класс наследуется от двух и более классов.
+#
+# ✅ Пример:
+# class Flyer:
+#     def fly(self):
+#         print("Летает")
+#
+# class Swimmer:
+#     def swim(self):
+#         print("Плавает")
+#
+# class Duck(Flyer, Swimmer):
+#     pass
+#
+# Использование:
+#
+# d = Duck()
+# d.fly()    # Летает
+# d.swim()   # Плавает
+#
+# ✅ Один класс — получил возможности от двух классов.
+# ✅ Реальный пример:
+# class Camera:
+#     def take_photo(self):
+#         print("Фотка сделана")
+#
+# class Phone:
+#     def call(self):
+#         print("Совершается звонок")
+#
+# class SmartPhone(Camera, Phone):
+#     pass
+#
+#
+#
+#
+#                     #🔥E - 1. Большой реальный пример (почти как в проектах)
+#
+# class User:
+#     count = 0
+#
+#     def __init__(self, name):
+#         self.name = name
+#         User.count += 1
+#
+#     def __str__(self):
+#         return f"Пользователь: {self.name}"
+#
+#     @staticmethod
+#     def is_valid_name(name):
+#         return len(name) >= 3
+#
+#     @classmethod
+#     def get_total_users(cls):
+#         return cls.count
+#
+#
+# Использование:
+#
+# print(User.is_valid_name("Фай"))  # True
+# u1 = User("Файиздин")
+# u2 = User("Абдухалил")
+# print(u1)
+# print(User.get_total_users())  # 2
+
+
+
+
+
+
+                                            #Homework A-1:
+# class MathRobot:
+#     def __init__(self, name, power):
+#         self.name = name
+#         self.power = power
+#
+#     def __add__(self, other):
+#         return  self.power + other.power
+#
+#     def __sub__(self, other):
+#         return self.power - other.power
+#
+#     def __mul__(self, other):
+#         return self.power * other.power
+#
+#     def __truediv__(self, other):
+#         return self.power / other.power
+#
+#     def __len__(self):
+#         return len(self.name)
+#
+#
+# Robot1 = MathRobot('Alinur',100)
+# Robot2 = MathRobot('Alina', 25)
+#
+# print(Robot1 + Robot2)
+# print(Robot1 - Robot2)
+# print(Robot1 * Robot2)
+# print(Robot1 / Robot2)
+# print(len(Robot1))
+
+
+
+
+                                        #Homework A-2:
+# class User:
+#     count = 0
+#     def __init__(self, name, email):
+#         self.name = name
+#         self.email = email
+#         User.count += 1
+#
+#
+#     def __str__(self):
+#         return f'Имя: {self.name}, Email: {self.email}.'
+#
+#     @staticmethod
+#     def is_email_valid(email):
+#         return '@' in email
+#
+#
+#     @classmethod
+#     def get_count(cls):
+#         return cls.count
+#
+#
+#
+# class Boss(User):
+#     count = 0
+#     def __init__(self, name):
+#         super().__init__(name, "weenox62@gmail.com")
+#
+#
+# class Moderator(User):
+#     count = 0
+#     def __init__(self, name):
+#         super().__init__(name, "weenzox62gmail.com")
+#
+#
+# Admin1 = User('Faizdin', 'faizaltibaev@gmail.com')
+# Admin2 = User('Alinur', 'Aliabdulaev@gmail.com')
+# print(Admin1)
+# print(Admin2)
+#
+#
+# print(Admin1.is_email_valid('fazaltibaev21@gmail.com'))
+# print(Admin1.is_email_valid('faizaltibaev21gmail.com'))
+# print(Admin1.get_count())
+# print(Admin2.get_count())
+#
+#
+# Boss1 = Boss('Sasha')
+# print(Boss1)
+# print(Boss1.is_email_valid('weenoxgmailgmail.com'))
+# print(Boss1.get_count())
+#
+# Mod1 = Moderator('Misha')
+# print(Mod1)
+# print(Mod1.is_email_valid('weenzox@gmailgmail.com'))
+# print(Mod1.get_count())
+
+                                #Homework B-1:
+# import random
+#
+# class RobotFactory:
+#     robot_count = 0
+#     robot_list = []   # чтобы хранить созданных роботов
+#
+#     def __init__(self, name):
+#         self.name = name
+#         RobotFactory.robot_count += 1
+#         RobotFactory.robot_list.append(self)
+#
+#     @classmethod
+#     def create_random_robot(cls):
+#         names = ["Alpha", "Beta", "Orion", "Xenon", "R-77", "T900"]
+#         name = random.choice(names)
+#         return cls(name)
+#
+#     @staticmethod
+#     def validate_name(name):
+#         return name.isalnum()   # только буквы и цифры
+#
+#     def __str__(self):
+#         return f"Робот: {self.name}"
+#
+# # --- Создание 3 случайных роботов ---
+# r1 = RobotFactory.create_random_robot()
+# r2 = RobotFactory.create_random_robot()
+# r3 = RobotFactory.create_random_robot()
+#
+# print(r1)
+# print(r2)
+# print(r3)
+#
+# #--- Общая статистика ---
+# print("Всего роботов создано:", RobotFactory.robot_count)
+#
+#
+#
+
+
+                                #Homework B-2:
+#
+# class Walker:
+#     def __init__(self, legs):
+#         self.legs = legs
+#
+#
+#     def walk(self):
+#         print(f'Я хожу на {self.legs} ногах')
+#
+#
+#
+# class Speaker:
+#     def __init__(self, language):
+#         self.language = language
+#
+#     def say_hello(self):
+#         print(f'Я могу говорить на {self.language}')
+#
+#
+#
+# class Thinker:
+#     def __init__(self, iq):
+#         self.iq = iq
+#
+#     def solve_problem(self):
+#         print(f'Мой iq {self.iq}')
+#
+#
+#
+# class SuperRobot(Walker, Speaker, Thinker):
+#     def __init__(self, legs, language, iq):
+#         super().__init__(self)
+#         self.legs = legs
+#         self.language = language
+#         self.iq = iq
+#
+# robot = SuperRobot(legs=2, language='English', iq=195)
+# robot.walk()
+# robot.say_hello()
+# robot.solve_problem()
+#
+
+
+
+
+                                    #Homework C-1:
+# class A:
+#     def do_action(self):
+#         print("do action")
+#
+# class B:
+#     def do_action(self):
+#         print("do action")
+#
+# class C(A,B):
+#     pass
+#
+# class D(B,A):
+#     pass
+#
+# c = C()
+# d = D()
+# c.do_action()
+# d.do_action()
+#
+# print("C MRO: ", C.__mro__)
+# print("D MRO: ", D.__mro__)
+
+
+
+                                    #Homework C-2:
+# class BattleRobot:
+#     def __init__(self, name, health, damage):
+#         self.name = name
+#         self.health = health
+#         self.damage = damage
+#
+#     def __gt__(self, other):
+#         if not  isinstance(other, BattleRobot):
+#             return NotImplemented
+#         return self.damage > other.damage
+#
+#     def __ge__(self, other):
+#         if not isinstance(other, BattleRobot):
+#             return NotImplemented
+#         return self.health >= other.health
+#
+#     def __bool__(self):
+#         return self.health > 0
+#
+#     def __str__(self):
+#         return f'{self.name} (Health: {self.health}, Damage: {self.damage})'
+#
+#
+#
+# robot1 = BattleRobot('Robot1', 100, 85)
+# robot2 = BattleRobot('Robot2', 90, 90)
+# robot3 = BattleRobot('Robot3', 60, 100)
+#
+#
+# print(f'{robot1.name} < {robot2.name}?', robot1 > robot2)
+# print(f'{robot1.name} >= {robot2.name}?', robot1 >= robot2)
+#
+# robots = [robot1, robot2, robot3]
+# for robot in robots:
+#     print(f'{robot} is alive? {bool(robot)}')
+
+
+
+
+
+#---------------------------------------------------------------------------------------------
+#---------------------------------------------------------------------------------------------
+
+
+
+
+
+            # ⭐ УРОК 4 — Использование ООП в проекте ⭐
+            # Это практический урок. Ты научишься применять всё, что изучил на уроках 1–3.
+            # Здесь мы создадим реальный мини-проект на Python, полностью на ООП.
+            # Урок 4: Большой проект — Космическая станция управления роботами
+            # Объясняю, как для ребёнка:
+
+# Представь, что ты главный инженер на космической станции.
+# У тебя есть разные типы роботов, база данных, система логирования и командный центр.
+# Мы создадим полноценную систему управления, используя ВСЁ, что изучили!
+
+
+
+                            #A-1: Архитектура проекта
+# Мы создадим несколько модулей(файлов):
+#
+# robots.py — классы  роботов
+#
+# station.py — класс космической станции
+#
+# logger.py — система логирования
+#
+# main.py — главная  программа
+#
+# robots.py — Базовые классы  роботов python
+
+# import random
+# from datetime import datetime
+#
+# class BaseRobot:
+#     """Базовый класс для всех роботов"""
+#
+#     total_robots = 0  # Атрибут класса
+#
+#     def __init__(self, name, model):
+#         self.name = name
+#         self.model = model
+#         self._energy = 100  # Защищённый атрибут
+#         self.__serial = self._generate_serial()  # Приватный
+#         self.is_active = True
+#         self.created_at = datetime.now()
+#         BaseRobot.total_robots += 1
+#
+#     def _generate_serial(self):
+#         """Защищённый метод генерации серийного номера"""
+#         return f"SR-{random.randint(1000, 9999)}-{self.model}"
+#
+#     # Геттер для приватного атрибута
+#     def get_serial(self):
+#         return self.__serial
+#
+#     # Магические методы
+#     def __str__(self):
+#         return f"{self.name} ({self.model})"
+#
+#     def __repr__(self):
+#         return f"BaseRobot('{self.name}', '{self.model}')"
+#
+#     def __eq__(self, other):
+#         return self.model == other.model
+#
+#     def __add__(self, other):
+#         """Объединение роботов в группу"""
+#         return RobotGroup([self, other])
+#
+#     # Статический метод
+#     @staticmethod
+#     def validate_name(name):
+#         return len(name) >= 2 and name.isalnum()
+#
+#     # Классовый метод
+#     @classmethod
+#     def get_total_count(cls):
+#         return f"Всего создано роботов: {cls.total_robots}"
+#
+#
+# robots.py — Специализированные роботы(наследование)
+#
+# class ResearchRobot(BaseRobot):
+#     """Робот-исследователь"""
+#
+#     def __init__(self, name, model, lab_type):
+#         super().__init__(name, model)
+#         self.lab_type = lab_type
+#         self._research_data = []
+#
+#     def conduct_research(self, topic):
+#         if self._energy >= 20:
+#             result = f"Исследование '{topic}' завершено"
+#             self._research_data.append(result)
+#             self._energy -= 20
+#             return result
+#         return "Недостаточно энергии!"
+#
+#     def get_research_count(self):
+#         return len(self._research_data)
+#
+#     # Переопределяем магический метод
+#     def __str__(self):
+#         return f"Исследователь {self.name} ({self.lab_type} лаборатория)"
+#
+#
+# class RepairRobot(BaseRobot):
+#     """Робот-ремонтник"""
+#
+#     def __init__(self, name, model, tools):
+#         super().__init__(name, model)
+#         self.tools = tools
+#         self.repairs_done = 0
+#
+#     def repair(self, target_robot):
+#         if self._energy >= 30 and target_robot.is_active == False:
+#             target_robot.is_active = True
+#             self.repairs_done += 1
+#             self._energy -= 30
+#             return f"Отремонтировал {target_robot.name}"
+#         return "Невозможно выполнить ремонт"
+#
+#     def __str__(self):
+#         return f"Ремонтник {self.name} | Инструменты: {', '.join(self.tools)}"
+#
+#
+# class SecurityRobot(BaseRobot):
+#     """Робот-охранник"""
+#
+#     def __init__(self, name, model, weapon):
+#         super().__init__(name, model)
+#         self.weapon = weapon
+#         self.threats_neutralized = 0
+#
+#     def patrol(self, sector):
+#         if self._energy >= 15:
+#             threats = random.choice([0, 0, 0, 1, 2])  # Случайные угрозы
+#             self.threats_neutralized += threats
+#             self._energy -= 15
+#             return f"Патрулирование {sector}: нейтрализовано угроз: {threats}"
+#         return "Недостаточно энергии для патруля"
+#
+#     # Магический метод для сравнения по эффективности
+#     def __gt__(self, other):
+#         return self.threats_neutralized > other.threats_neutralized
+#
+#
+# robots.py — Множественное наследование и композиция
+#
+# class RobotGroup:
+#     """Группа роботов (композиция)"""
+#
+#     def __init__(self, robots):
+#         self.robots = robots
+#
+#     def __len__(self):
+#         return len(self.robots)
+#
+#     def __getitem__(self, index):
+#         return self.robots[index]
+#
+#     def total_energy(self):
+#         return sum(r._energy for r in self.robots)
+#
+#     def activate_all(self):
+#         for robot in self.robots:
+#             robot.is_active = True
+#
+#
+# # Робот с множественным наследованием
+# class UniversalRobot(ResearchRobot, RepairRobot):
+#     """Универсальный робот-исследователь-ремонтник"""
+#
+#     def __init__(self, name, model, lab_type, tools):
+#         # Вызываем конструкторы обоих родителей
+#         ResearchRobot.__init__(self, name, model, lab_type)
+#         RepairRobot.__init__(self, name, model, tools)
+#         self.mode = "исследователь"  # По умолчанию
+#
+#     def switch_mode(self, new_mode):
+#         if new_mode in ["исследователь", "ремонтник"]:
+#             self.mode = new_mode
+#             return f"Режим изменён на: {new_mode}"
+#         return "Неизвестный режим"
+#
+#     # Полиморфизм: метод действует в зависимости от режима
+#     def perform_action(self, target=None):
+#         if self.mode == "исследователь":
+#             return self.conduct_research("автоматическое исследование")
+#         elif self.mode == "ремонтник" and target:
+#             return self.repair(target)
+#         return "Нет цели для действия"
+#
+#
+# logger.py — Система логирования
+#
+#
+# class RobotLogger:
+#     """Логгер для записи действий роботов"""
+#
+#     def __init__(self, filename="robot_log.txt"):
+#         self.filename = filename
+#         self._clear_log()  # Очищаем старый лог при создании
+#
+#     def _clear_log(self):
+#         with open(self.filename, 'w', encoding='utf-8') as f:
+#             f.write("=== Лог космической станции ===\n")
+#
+#     def log(self, message, robot=None):
+#         timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+#         if robot:
+#             log_entry = f"[{timestamp}] {robot}: {message}\n"
+#         else:
+#             log_entry = f"[{timestamp}] СИСТЕМА: {message}\n"
+#
+#         print(log_entry.strip())  # Выводим в консоль
+#         with open(self.filename, 'a', encoding='utf-8') as f:
+#             f.write(log_entry)  # Записываем в файл
+#
+#     @staticmethod
+#     def read_log(filename="robot_log.txt"):
+#         try:
+#             with open(filename, 'r', encoding='utf-8') as f:
+#                 return f.read()
+#         except FileNotFoundError:
+#             return "Лог-файл не найден"
+#
+#
+# station.py — Космическая станция
+#
+#
+# class SpaceStation:
+#     """Главный управляющий класс космической станции"""
+#
+#     def __init__(self, name):
+#         self.name = name
+#         self.robots = []
+#         self.logger = RobotLogger()
+#         self.logger.log(f"Инициализация станции '{name}'")
+#
+#     def add_robot(self, robot):
+#         if robot not in self.robots:
+#             self.robots.append(robot)
+#             self.logger.log(f"Добавлен робот: {robot}", robot)
+#             return True
+#         return False
+#
+#     def remove_robot(self, robot):
+#         if robot in self.robots:
+#             self.robots.remove(robot)
+#             self.logger.log(f"Удалён робот: {robot}", robot)
+#             return True
+#         return False
+#
+#     def find_robot_by_name(self, name):
+#         for robot in self.robots:
+#             if robot.name == name:
+#                 return robot
+#         return None
+#
+#     def get_active_robots(self):
+#         return [r for r in self.robots if r.is_active]
+#
+#     def get_inactive_robots(self):
+#         return [r for r in self.robots if not r.is_active]
+#
+#     def group_by_type(self):
+#         """Группировка роботов по типу (полиморфизм)"""
+#         groups = {}
+#         for robot in self.robots:
+#             robot_type = type(robot).__name__
+#             if robot_type not in groups:
+#                 groups[robot_type] = []
+#             groups[robot_type].append(robot)
+#         return groups
+#
+#     def daily_report(self):
+#         """Ежедневный отчёт (использует много разных методов)"""
+#         report = []
+#         report.append(f"\n=== Отчёт станции '{self.name}' ===")
+#         report.append(f"Всего роботов: {len(self.robots)}")
+#         report.append(f"Активных: {len(self.get_active_robots())}")
+#         report.append(f"Неактивных: {len(self.get_inactive_robots())}")
+#
+#         # Группировка по типам
+#         groups = self.group_by_type()
+#         for robot_type, robots_list in groups.items():
+#             report.append(f"\n{robot_type}: {len(robots_list)} шт.")
+#             for robot in robots_list:
+#                 report.append(f"  - {robot}")
+#
+#         # Общая статистика
+#         report.append(f"\n{BaseRobot.get_total_count()}")
+#
+#         return "\n".join(report)
+#
+#     def emergency_shutdown(self):
+#         """Аварийное отключение всех роботов"""
+#         for robot in self.robots:
+#             robot.is_active = False
+#         self.logger.log("АВАРИЙНОЕ ОТКЛЮЧЕНИЕ! Все роботы деактивированы")
+#
+#     def __str__(self):
+#         return f"Космическая станция '{self.name}' ({len(self.robots)} роботов)"
+#
+#
+# main.py — Главная программа
+
+# from robots import *
+# from station import SpaceStation
+# from logger import RobotLogger
+#
+#
+# def main():
+#     # Создаём космическую станцию
+#     print("=" * 50)
+#     print("ЗАПУСК СИСТЕМЫ КОСМИЧЕСКОЙ СТАНЦИИ")
+#     print("=" * 50)
+#
+#     station = SpaceStation("Альфа Центавра")
+#
+#     # Создаём разных роботов
+#     researcher1 = ResearchRobot("Кьюри", "RR-100", "биологическая")
+#     researcher2 = ResearchRobot("Галилей", "RR-200", "физическая")
+#
+#     repair_bot = RepairRobot("Вулкан", "RP-500", ["паяльник", "отвёртка", "сканер"])
+#
+#     guard1 = SecurityRobot("Сторож", "SG-700", "лазер")
+#     guard2 = SecurityRobot("Бульдог", "SG-800", "сеть")
+#
+#     # Универсальный робот с множественным наследованием
+#     universal = UniversalRobot("Мульти", "UR-900", "химическая", ["анализатор", "манипулятор"])
+#
+#     # Добавляем роботов на станцию
+#     for robot in [researcher1, researcher2, repair_bot, guard1, guard2, universal]:
+#         station.add_robot(robot)
+#
+#     print("\n" + "=" * 50)
+#     print("ТЕСТИРОВАНИЕ ВОЗМОЖНОСТЕЙ СИСТЕМЫ")
+#     print("=" * 50)
+#
+#     # Тестируем исследователей
+#     print("\n1. Исследовательская деятельность:")
+#     for i in range(3):
+#         print(f"  Попытка {i + 1}: {researcher1.conduct_research(f'Эксперимент {i + 1}')}")
+#
+#     # Тестируем охранников
+#     print("\n2. Патрулирование:")
+#     sectors = ["Сектор A", "Сектор B", "Сектор C"]
+#     for sector in sectors:
+#         print(f"  {sector}: {guard1.patrol(sector)}")
+#
+#     # Сравнение охранников (магический метод __gt__)
+#     print(f"\n3. Сравнение охранников:")
+#     print(f"  {guard1} > {guard2}? {guard1 > guard2}")
+#     print(f"  Угроз нейтрализовано: {guard1.name}={guard1.threats_neutralized}, "
+#           f"{guard2.name}={guard2.threats_neutralized}")
+#
+#     # Универсальный робот
+#     print("\n4. Универсальный робот:")
+#     print(f"  {universal}")
+#     print(f"  Режим по умолчанию: {universal.mode}")
+#     print(f"  Смена режима: {universal.switch_mode('ремонтник')}")
+#
+#     # Делаем одного робота неактивным для ремонта
+#     researcher2.is_active = False
+#     print(f"  {universal.perform_action(researcher2)}")
+#
+#     # Создаём группу роботов (композиция)
+#     print("\n5. Группа роботов:")
+#     group = guard1 + guard2  # Используем магический метод __add__
+#     print(f"  Создана группа из {len(group)} роботов")
+#     print(f"  Общая энергия группы: {group.total_energy()}")
+#
+#     # Ежедневный отчёт
+#     print("\n" + "=" * 50)
+#     print("ЕЖЕДНЕВНЫЙ ОТЧЁТ СТАНЦИИ")
+#     print("=" * 50)
+#     print(station.daily_report())
+#
+#     # Проверяем валидацию имени (статический метод)
+#     print("\n6. Валидация имён:")
+#     test_names = ["R2D2", "X", "123", "BB-8"]
+#     for name in test_names:
+#         is_valid = BaseRobot.validate_name(name)
+#         print(f"  '{name}': {'валидно' if is_valid else 'невалидно'}")
+#
+#     # Читаем лог
+#     print("\n" + "=" * 50)
+#     print("ПОСЛЕДНИЕ ЗАПИСИ В ЛОГЕ")
+#     print("=" * 50)
+#     log_content = RobotLogger.read_log()
+#     # Показываем последние 10 строк
+#     last_lines = log_content.split('\n')[-10:]
+#     for line in last_lines:
+#         if line:  # Пропускаем пустые строки
+#             print(f"  {line}")
+#
+#     print("\n" + "=" * 50)
+#     print("СИСТЕМА УСПЕШНО ПРОТЕСТИРОВАНА")
+#     print("=" * 50)
+#
+#
+# if __name__ == "__main__":
+#     main()
+
+
+
+
+
+
+                            #⭐A-2. Структура нашего проекта
+# В этом уроке ты применишь:
+# классы
+# наследование
+# инкапсуляцию
+# полиморфизм
+# магические методы
+# статические и классовые методы
+# Это уже уровень Junior–Middle Developer.
+# Проект будет простой, но полностью “как в реальности”.
+#
+# Мы создадим:
+# 1) Product — Товар
+# 2) FoodProduct и TechProduct — наследники товара
+# 3) Store — Магазин
+# 4) User — клиент
+# 5) Admin — админ (наследник User)
+
+
+
+
+
+
+                                #⭐B-1. Создаём класс Product
+# class Product:
+#     product_count = 0
+#
+#     def __init__(self, name, price):
+#         self.name = name
+#         self.__price = price       # инкапсуляция
+#         Product.product_count += 1
+#
+#     def get_price(self):
+#         return self.__price
+#
+#     def __str__(self):
+#         return f"{self.name} — {self.__price} сом"
+
+
+
+                            #⭐B-2. Наследование (полиморфизм)
+# FoodProduct — еда
+# class FoodProduct(Product):
+#     def __init__(self, name, price, calories):
+#         super().__init__(name, price)
+#         self.calories = calories
+#
+#     def info(self):
+#         print(f"{self.name}: {self.calories} калорий")
+#
+# TechProduct — техника
+# class TechProduct(Product):
+#     def __init__(self, name, price, warranty):
+#         super().__init__(name, price)
+#         self.warranty = warranty
+#
+#     def info(self):
+#         print(f"{self.name}: гарантия {self.warranty} месяцев")
+#
+
+
+
+                        # ⭐C-1. Класс Store (магазин)
+# class Store:
+#     def __init__(self, name):
+#         self.name = name
+#         self.products = []
+#
+#     def add_product(self, product):
+#         self.products.append(product)
+#
+#     def show_products(self):
+#         for p in self.products:
+#             print(p)   # работает __str__
+#
+#     def find_by_name(self, name):
+#         for p in self.products:
+#             if p.name.lower() == name.lower():
+#                 return p
+#         return None
+
+
+
+                #⭐ C-2. Создаём класс User (клиент магазина)
+# class User:
+#     user_count = 0
+#
+#     def __init__(self, name):
+#         self.name = name
+#         User.user_count += 1
+#
+#     def __str__(self):
+#         return f"Пользователь: {self.name}"
+#
+#     @classmethod
+#     def get_count(cls):
+#         return cls.user_count
+
+
+
+                    #⭐ D-1. Admin — наследник User
+# class Admin(User):
+#     def remove_product(self, store, product_name):
+#         store.products = [p for p in store.products if p.name != product_name]
+#         print(f"Товар {product_name} удалён админом {self.name}")
+
+
+
+
+                    # ⭐D-2. Используем всё это в мини проекте
+# store = Store("AU Market")
+#
+# # Создаём товары
+# bread = FoodProduct("Хлеб", 25, 300)
+# milk = FoodProduct("Молоко", 55, 600)
+# phone = TechProduct("Samsung A12", 9000, 12)
+#
+# # Добавляем товары в магазин
+# store.add_product(bread)
+# store.add_product(milk)
+# store.add_product(phone)
+#
+# # Покупатель
+# u1 = User("Файиздин")
+#
+# # Админ
+# adm = Admin("Абдухалил")
+#
+# # Показываем товары
+# store.show_products()
+#
+# # Ищем товар
+# found = store.find_by_name("Хлеб")
+# print("\nНайден:", found)
+#
+# # Админ удаляет товар
+# adm.remove_product(store, "Молоко")
+#
+# # Товары после удаления
+# print("\nПосле удаления:")
+# store.show_products()
+
+
+
+                            # ⭐ Что ты изучил в Уроке 4?
+                            # ✔ наследование
+                            # ✔ инкапсуляция
+                            # ✔ полиморфизм
+                            # ✔ магические методы
+                            # ✔ классовые методы
+                            # ✔ работу с несколькими классами в одном проекте
+                            # ✔ взаимодействие объектов
+                            # ✔ поведение как в настоящем приложении
+                            # Это уже реальный мини-backend проект.
+
+                        # Что мы применили в проекте:
+                        # Классы и объекты — BaseRobot, ResearchRobot, SpaceStation
+                        # Наследование — ResearchRobot → BaseRobot
+                        # Инкапсуляция — _energy, __serial, геттеры
+                        # Полиморфизм — group_by_type(), perform_action()
+                        # Магические методы — __str__, __eq__, __add__, __gt__
+                        # Статические методы — validate_name(), read_log()
+                        # Классовые методы — get_total_count()
+                        # Множественное наследование — UniversalRobot
+                        # Композиция — RobotGroup
+                        # Модульность — разделение на файлы
+
+
+                        #🎯 ЗАДАНИЕ УРОКА 4 (ОБЯЗАТЕЛЬНО)
+
+                            #Homework A-1:
+# class Transport:
+#     def __init__(self, name, speed):
+#         self.name = name
+#         self.__speed = speed
+#
+#     def get_speed(self):
+#         return self.__speed
+#
+#     def move(self):
+#         print("Moving Car")
+#
+# class Car(Transport):
+#     def move(self):
+#         print(f"Машина {self.name} едет по дороге со скоростью {self.get_speed()} км/ч")
+#
+# class Plane(Transport):
+#     def move(self):
+#         print(f"Самолёт {self.name} летит по воздуху со скоростью {self.get_speed()} км/ч")
+#
+#
+#
+# class Garage:
+#     def __init__(self):
+#         self.transports = []
+#
+#     def add_transport(self, transport):
+#         self.transports.append(transport)
+#         print(f'{transport.name} Добавлен гараж')
+#
+#     def show_all(self):
+#         print("Все транспорты на гараже")
+#         for t in self.transports:
+#             print(f'{t.name}')
+#
+#
+#     def find_by_name(self, name):
+#         for t in self.transports:
+#             if t.name == name:
+#                 return t
+#         return None
+#
+#
+#
+# garage = Garage()
+#
+# car1 = Car('Toyota', 150)
+# car2 = Car('Tesla', 200)
+# plane1 = Plane('B-2', 2000)
+# garage.add_transport(car1)
+# garage.add_transport(car2)
+# garage.add_transport(plane1)
+#
+# garage.show_all()
+#
+# found = garage.find_by_name('Toyota')
+# if found:
+#     print(f'Найден транспорт: {found.name}')
+#     found.move()
+#
+# for t in garage.transports:
+#     t.move()
+
+
+
+
+                                #Homework A-2:
+# import json
+# import os
+# import time
+# from functools import lru_cache
+# from datetime import datetime
+#
+# # ======================
+# # Логирование с ротацией
+# # ======================
+# LOG_FILE = "station_log.json"
+# LOG_BACKUP_DIR = "log_backup"
+#
+# os.makedirs(LOG_BACKUP_DIR, exist_ok=True)
+#
+# class Logger:
+#     LEVELS = ["INFO", "WARNING", "ERROR"]
+#
+#     @staticmethod
+#     def log(message, level="INFO"):
+#         if level not in Logger.LEVELS:
+#             level = "INFO"
+#         log_entry = {
+#             "time": datetime.now().isoformat(),
+#             "level": level,
+#             "message": message
+#         }
+#         # Чтение существующего лога
+#         logs = []
+#         if os.path.exists(LOG_FILE):
+#             with open(LOG_FILE, "r") as f:
+#                 try:
+#                     logs = json.load(f)
+#                 except:
+#                     logs = []
+#
+#         # Ротация если лог слишком большой
+#         if len(logs) >= 100:
+#             timestamp = datetime.now().strftime("%Y%m%d%H%M%S")
+#             os.rename(LOG_FILE, f"{LOG_BACKUP_DIR}/station_log_{timestamp}.json")
+#             logs = []
+#
+#         logs.append(log_entry)
+#         with open(LOG_FILE, "w") as f:
+#             json.dump(logs, f, indent=4)
+#
+#         print(f"[{level}] {message}")
+#
+#
+# # ======================
+# # Базовый робот
+# # ======================
+# class Robot:
+#     def __init__(self, name, energy=100):
+#         if not name.isalnum():
+#             raise ValueError("Имя робота должно содержать только буквы и цифры")
+#         self.name = name
+#         self.energy = energy
+#
+#     def perform_action(self, cost=10):
+#         if self.energy <= 0:
+#             Logger.log(f"{self.name} не может выполнять действия, энергия кончилась", "WARNING")
+#             return False
+#         self.energy -= cost
+#         Logger.log(f"{self.name} выполняет действие, осталось энергии: {self.energy}", "INFO")
+#         return True
+#
+#     @property
+#     def is_active(self):
+#         return self.energy > 0
+#
+# # ======================
+# # Специализированные роботы
+# # ======================
+# class TransportRobot(Robot):
+#     def __init__(self, name, energy=100, capacity=50):
+#         super().__init__(name, energy)
+#         self.capacity = capacity
+#
+#     def transport(self, cargo):
+#         if self.perform_action(cost=5):
+#             Logger.log(f"{self.name} транспортирует {cargo} кг", "INFO")
+#
+#
+# class MedicalRobot(Robot):
+#     def diagnose(self, patient):
+#         if self.perform_action(cost=5):
+#             Logger.log(f"{self.name} диагностирует {patient}", "INFO")
+#
+#     def treat(self, patient):
+#         if self.perform_action(cost=10):
+#             Logger.log(f"{self.name} лечит {patient}", "INFO")
+#
+#
+# # ======================
+# # Станция роботов
+# # ======================
+# class RobotStation:
+#     def __init__(self):
+#         self.robots = []
+#
+#     def add_robot(self, robot):
+#         self.robots.append(robot)
+#         Logger.log(f"Добавлен робот {robot.name}", "INFO")
+#
+#     def remove_robot(self, name):
+#         self.robots = [r for r in self.robots if r.name != name]
+#         Logger.log(f"Удалён робот {name}", "INFO")
+#
+#     def report(self):
+#         print("\n=== Отчёт по станции ===")
+#         for r in self.robots:
+#             print(f"{r.name} | Энергия: {r.energy} | Активен: {r.is_active}")
+#         print("========================\n")
+#
+#     def simulate_crisis(self):
+#         Logger.log("Симуляция кризисной ситуации", "WARNING")
+#         for r in self.robots:
+#             r.energy = max(0, r.energy - 20)
+#
+#     def optimize_energy(self):
+#         Logger.log("Оптимизация энергии между роботами", "INFO")
+#         total_energy = sum(r.energy for r in self.robots)
+#         avg_energy = total_energy // len(self.robots) if self.robots else 0
+#         for r in self.robots:
+#             r.energy = avg_energy
+#
+#     @property
+#     def efficiency(self):
+#         if not self.robots:
+#             return 0
+#         active_count = sum(1 for r in self.robots if r.is_active)
+#         return active_count / len(self.robots)
+#
+# def run_tests():
+#     print("\n=== Тестирование ===")
+#     t1 = TransportRobot("T1", capacity=100)
+#     m1 = MedicalRobot("M1")
+#
+#     assert t1.capacity == 100
+#     t1.transport(50)
+#     m1.diagnose("Пациент")
+#     m1.treat("Пациент")
+#
+#     try:
+#         Robot("!!!")
+#     except ValueError:
+#         print("Тест имени робота пройден")
+#
+#     # Граничный случай энергии
+#     r = Robot("LowEnergy", energy=0)
+#     assert not r.perform_action()
+#
+#     # Эффективность станции
+#     station = RobotStation()
+#     station.add_robot(t1)
+#     station.add_robot(m1)
+#     assert station.efficiency == 1.0
+#     station.simulate_crisis()
+#     assert station.efficiency < 1.0
+#
+#     print("Все тесты пройдены!")
+#
+#
+# # ======================
+# # Запуск
+# # ======================
+# if __name__ == "__main__":
+#     run_tests()
+
+
+
+                                            #Homework B-1:
+# class Contact:
+#     def __init__(self, name, phone_number, id):
+#         self.name = name
+#         self.phone = phone_number
+#         self.id = id
+#
+#     @staticmethod
+#     def validate_phone_number(phone_number):
+#         if len(phone_number) == 10:
+#             return True
+#         return False
+#
+#
+# class ContactList:
+#     all_contacts = []
+#     last_id = 0
+#
+#     @classmethod
+#     def add_contact(cls, name, phone_number):
+#         if Contact.validate_phone_number(phone_number):
+#             cls.last_id += 1
+#             contact = Contact(name, phone_number, cls.last_id)
+#             cls.all_contacts.append(contact)
+#             print(f"Контакт '{name}' добавлен с id={contact.id}")
+#         else:
+#             raise ValueError(f"Невозможно добавить контакт '{name}': неверный номер")
+#
+#     @classmethod
+#     def remove_contact(cls, contact_id):
+#         for contact in cls.all_contacts:
+#             if contact.id == contact_id:
+#                 cls.all_contacts.remove(contact)
+#                 print(f"Контакт с id={contact_id} удалён")
+#                 return
+#         print(f"Контакт с id={contact_id} не найден")
+#
+#
+#
+#
+# print(ContactList.all_contacts)  # []
+#
+# ContactList.add_contact("Доналд Трамп", "0700100200")
+# ContactList.add_contact("Илон Маск", "0500123456")
+#
+#
+# print("\nСписок контактов после добавления:")
+# for contact in ContactList.all_contacts:
+#     print(contact.name, contact.phone, contact.id)
+#
+# print(ContactList.last_id)
+#
+# print('\n--------')
+# ContactList.remove_contact(1)
+# ContactList.remove_contact(7)
+#
+# print("\nСписок контактов после удаления:")
+# for contact in ContactList.all_contacts:
+#     print(contact.name, contact.phone, contact.id)
+#
+# print('\nЕсли что тут ошибка выдаёт, потому что тут цифра не содержит =! 10, если что этот коммент Алинур писал:')
+# ContactList.add_contact("Cristiano Ronaldo", "55512384")
+
+
+
+
+
+                                        #Homework B-2:
+# class Product:
+#     def __init__(self, name, price, category):
+#         self.name = name
+#         self.price = price
+#         self.category = category
+#
+#     def info(self):
+#         print(f'Товар: {self.name}\nКатегория: {self.category}\nЦена: {self.price} сом')
+#
+# class PhoneCase(Product):
+#     def __init__(self, name, price, category, material):
+#         super().__init__(name, price, category)
+#         self.material = material
+#
+#     def info(self):
+#         print(f'Чехол: {self.name}\nКатегория: {self.category}\nМатериал: {self.material}\nЦена: {self.price}')
+#
+#
+# class PowerBank(Product):
+#     def __init__(self, name, price, category, power):
+#         super().__init__(name, price, category)
+#         self.power = power
+#
+#     def info(self):
+#         print(f'PowerBank: {self.name}\nКатегория: {self.category}\nКиловатт: {self.power}\nЦена: {self.price}')
+#
+
+# product1 = PhoneCase("Силиконовый чехол", 1200, "чехол", "силикон")
+# product2 = PowerBank('Hoco23',2500,'powerbank',30000)
+# product3 = Product('Airpods3', 2000, 'eairphone')
+#
+# product1.info()
+# product2.info()
+# product3.info()
+
+
+
+                                                #Homework C-1:
+# class Track:
+#     def __init__(self, title, author, duration):
+#         self.title = title
+#         self.author = author
+#         self.duration = duration
+#
+#     def show(self):
+#         print(f'Название трека: {self.title}\nИсполнитель: {self.author}\nДлительность: {self.duration}')
+#
+#
+# class Playlist:
+#     track_list = []
+#
+#     def add_track(self, track):
+#             self.track_list.append(track)
+#
+#
+#     def remove_track(self, title):
+#         for track in self.track_list:
+#             if track.title == title:
+#                 self.track_list.remove(track)
+#                 print(f"Трек '{title}' удалён")
+#                 return
+#             print(f"Трек '{title}' не найден")
+#
+#
+#     def show(self):
+#         if not self.track_list:
+#             print("Плейлист пуст")
+#             return
+#
+#         print("Плейлист:")
+#         print("=" * 30)
+#         for track in self.track_list:
+#             track.show()
+#
+#
+# # Создание треков
+# track1 = Track("Shape of You", "Ed Sheeran", "3:53")
+# track2 = Track("Blinding Lights", "The Weeknd", "3:20")
+# track3 = Track("Believer", "Imagine Dragons", "3:24")
+#
+# # Создание плейлиста
+# playlist = Playlist()
+#
+# # Добавление треков в плейлист
+# playlist.add_track(track1)
+# playlist.add_track(track2)
+# playlist.add_track(track3)
+#
+# # Вывод всех треков
+# playlist.show()
+
+
+
+                                                 #Homework C-2:
+# class Client:
+#     def __init__(self, name, balance):
+#         self.name = name
+#         self.balance = balance
+#
+#     def add_money(self, amount):
+#         if amount > 0:
+#             self.balance += amount
+#             print(f"{self.name} пополнил счёт на {amount}")
+#         else:
+#             print("Сумма пополнения должна быть больше 0")
+#
+#
+#     def spend_money(self, amount):
+#         if amount <= 0:
+#             print("Сумма списания должна быть больше 0")
+#             return
+#
+#         if amount <= self.balance:
+#             self.balance -= amount
+#             print(f"{self.name} потратил {amount}")
+#         else:
+#             print("Недостаточно средств")
+#
+#
+#     def info(self):
+#         print(f"Name: {self.name}\nBalance: {self.balance}")
+#
+# class VIPClient(Client):
+#     def __init__(self, name, balance, cashback):
+#         super().__init__(name, balance)
+#         self.cashback = cashback
+#
+#
+#     def spend_money(self, amount):
+#         if amount <= 0:
+#             print("Сумма списания должна быть больше 0")
+#             return
+#
+#         if amount <= self.balance:
+#             self.balance -= amount
+#             cashback_amount = amount * self.cashback / 100
+#             self.balance += cashback_amount
+#             print(f"{self.name} потратил {amount}")
+#             print(f"Кэшбэк: {cashback_amount}")
+#         else:
+#             print("Недостаточно средств")
+#
+#
+# client = Client("Иван", 1000)
+# vip_client = VIPClient("Алексей", 1000, 5)
+#
+# client.info()
+# vip_client.info()
+#
+# client.add_money(500)
+# vip_client.add_money(500)
+#
+# client.spend_money(1000)
+# vip_client.spend_money(1000)
+#
+# client.info()
+# vip_client.info()
+
+
+
+                                            #Homework C-3:
+# class Clothes:
+#     def __init__(self, size, price, type):
+#         self.size = size
+#         self.price = price
+#         self.type = type
+#
+#     def describe(self):
+#         print(f'Clothes size: {self.size}\nPrice: {self.price}\nType: {self.type}')
+#
+# class DiscountClothes(Clothes):
+#     def __init__(self, size, price, type, discount_percent):
+#         super().__init__(size, price, type)
+#         self.discount_percent = discount_percent
+#
+#     def final_price(self):
+#         discount_amount = self.price * self.discount_percent / 100
+#         final_price = self.price - discount_amount
+#         return final_price
+#
+# tshirt = Clothes("M", 2000, "Футболка")
+# pants = Clothes("L", 3500, "Штаны")
+# jacket = Clothes("XL", 5000, "Куртка")
+#
+# # Вывод информации о товарах
+# tshirt.describe()
+# pants.describe()
+# jacket.describe()
+#
+# # Создание товаров со скидкой
+# discount_tshirt = DiscountClothes("M", 2000, "Футболка", 20)
+# discount_pants = DiscountClothes("L", 3500, "Штаны", 15)
+# discount_jacket = DiscountClothes("XL", 5000, "Куртка", 10)
+#
+# # Вывод финальной цены со скидкой
+# print(f"Финальная цена {discount_tshirt.type}: {discount_tshirt.final_price()} сом")
+# print(f"Финальная цена {discount_pants.type}: {discount_pants.final_price()} сом")
+# print(f"Финальная цена {discount_jacket.type}: {discount_jacket.final_price()} сом")
+
+
+
+
+
+                                        #Homework C-4
+# class Animal:
+#     def __init__(self, name):
+#         self.name = name
+#
+#     def sound(self):
+#         pass
+#
+# class Dog(Animal):
+#     def __init__(self, name):
+#         Animal.__init__(self, name)
+#
+#     def sound(self):
+#         print(f"{self.name}: woof, woof, woof")
+#
+# class Cat(Animal):
+#     def __init__(self, name):
+#         Animal.__init__(self, name)
+#
+#     def sound(self):
+#         print(f"{self.name}: meow, meow, meow")
+#
+# class Cow(Animal):
+#     def __init__(self, name):
+#         Animal.__init__(self, name)
+#
+#     def sound(self):
+#         print(f"{self.name}: myy, myy, myy")
+#
+# print('\nDOG:')
+# rek = Dog('Rek')
+# rek.sound()
+#
+# print('\nCAT:')
+# eliza = Cat('Eliza')
+# eliza.sound()
+#
+# print('\nCOW:')
+# mariya = Cow('Mariya')
+# mariya.sound()
+
+
+
+                                    #Homework C-5:
+# class BaseRobot:
+#     def __init__(self, name, energy):
+#         self.name = name
+#         self.energy = energy
+#
+#     def use_energy(self, amount):
+#         if self.energy >= amount:
+#             self.energy -= amount
+#             return True
+#         return False
+#
+#     def __str__(self):
+#         return f"Робот {self.name}, энергия: {self.energy}"
+#
+# class ChefRobot(BaseRobot):
+#     def __init__(self, name, energy, specialty):
+#         super().__init__(name, energy)
+#         self.specialty = specialty
+#         self.recipes_known = []
+#         self.dishes_cooked = 0
+#
+#
+#     def learn_recipe(self, recipe_name):
+#         if recipe_name not in self.recipes_known:
+#             self.recipes_known.append(recipe_name)
+#             print(f"{self.name} выучил рецепт: {recipe_name}")
+#         else:
+#             print(f"{self.name} уже знает рецепт: {recipe_name}")
+#
+#     def cook_dish(self, recipe_name):
+#         if recipe_name not in self.recipes_known:
+#             print(f"{self.name} не знает рецепт '{recipe_name}'")
+#             return
+#
+#         if self.use_energy(10):
+#             self.dishes_cooked += 1
+#             print(f"{self.name} приготовил блюдо '{recipe_name}'")
+#         else:
+#             print(f"{self.name} не хватает энергии для готовки")
+#
+#
+#     def get_menu(self):
+#         return self.recipes_known
+#
+#
+#     def __str__(self):
+#         return (
+#             f"👨‍🍳 Робот-повар: {self.name}\n"
+#             f"Специализация: {self.specialty}\n"
+#             f"Энергия: {self.energy}\n"
+#             f"Известные рецепты: {len(self.recipes_known)}\n"
+#             f"Приготовлено блюд: {self.dishes_cooked}\n"
+#         )
+#
+#     # ===== ТЕСТИРОВАНИЕ =====
+#
+# chef1 = ChefRobot("ChefBot-A", 50, "десерты")
+# chef2 = ChefRobot("ChefBot-B", 30, "суши")
+#
+# chef1.learn_recipe("Тирамису")
+# chef1.learn_recipe("Чизкейк")
+# chef2.learn_recipe("Роллы")
+# chef2.learn_recipe("Суши")
+#
+# chef1.cook_dish("Тирамису")
+# chef1.cook_dish("Чизкейк")
+#
+# chef2.cook_dish("Суши")
+# chef2.cook_dish("Пицца")  # неизвестный рецепт
+#
+# print("\nМеню ChefBot-A:", chef1.get_menu())
+# print("Меню ChefBot-B:", chef2.get_menu())
+#
+# print("\n--- Информация о роботах ---")
+# print(chef1)
+# print(chef2)
+#
+
+
+
+
+
+
+                                            #Homework C-6:
+# # ===== Базовый робот =====
+# class BaseRobot:
+#     def __init__(self, name, energy, is_active=True):
+#         self.name = name
+#         self.energy = energy
+#         self.is_active = is_active
+#
+#     def __str__(self):
+#         status = "активен" if self.is_active else "сломался"
+#         return f"🤖 {self.name} | Энергия: {self.energy} | Статус: {status}"
+#
+# class RepairSystem:
+#     def __init__(self):
+#         self.__repair_queue = []
+#
+#
+#     def add_to_queue(self, robot):
+#         if not robot.is_active:
+#             self.__repair_queue.append(robot)
+#             print(f"{robot.name} добавлен в очередь на ремонт")
+#         else:
+#             print(f"{robot.name} активен — ремонт не нужен")
+#
+#
+#     def repair_next(self):
+#         if not self.__repair_queue:
+#             print("Очередь ремонта пуста")
+#             return
+#
+#         robot = self.__repair_queue.pop(0)
+#         robot.is_active = True
+#         robot.energy += robot.energy * 0.5
+#         print(f"{robot.name} успешно отремонтирован")
+#
+#
+#     def get_queue_length(self):
+#         return len(self.__repair_queue)
+#
+#     def clear_queue(self):
+#         self.__repair_queue.clear()
+#         print("Очередь ремонта очищена")
+#
+#
+#
+# robot1 = BaseRobot("Alpha", 40, False)
+# robot2 = BaseRobot("Beta", 60, False)
+# robot3 = BaseRobot("Gamma", 80, True)
+#
+# repair_system = RepairSystem()
+#
+# repair_system.add_to_queue(robot1)
+# repair_system.add_to_queue(robot2)
+# repair_system.add_to_queue(robot3)  # активный, не добавится
+#
+# print("\nДлина очереди:", repair_system.get_queue_length())
+#
+# repair_system.repair_next()
+# repair_system.repair_next()
+# repair_system.repair_next()  # очередь пуста
+#
+# print("\nСостояние роботов после ремонта:")
+# print(robot1)
+# print(robot2)
+# print(robot3)
+
+
+
+
+                        #Homework C-7:
+# class Car:
+#     def move(self):
+#         return "Еду по дороге"
+#
+# class Plane:
+#     def move(self):
+#         return "Лечу в небе"
+#
+# class Boat:
+#     def move(self):
+#         return "Плыву по воде"
+#
+#
+# class TransformerRobot(Car, Plane, Boat):
+#     def __init__(self):
+#         self.current_form = "car"
+#         self.history = []
+#
+#     def transform_to(self, form_name):
+#         self.current_form = form_name
+#         self.history.append(self.current_form)
+#
+#     def move(self):
+#         if self.current_form == "car":
+#             return Car.move(self)
+#         elif self.current_form == "plane":
+#             return Plane.move(self)
+#         elif self.current_form == "boat":
+#             return Boat.move(self)
+#
+#     def __call__(self):
+#         print(f"Я сейчас в форме: {self.current_form}")
+#
+#     def __getitem__(self, index):
+#         return self.history[index]
+#
+#     def __iter__(self):          # ✅ ВНУТРИ КЛАССА
+#         return iter(self.history)
+#
+#
+# robot = TransformerRobot()
+#
+# robot.transform_to("car")
+# robot.transform_to("plane")
+# robot.transform_to("boat")
+#
+# robot()              # __call__
+# print(robot[0])      # __getitem__
+#
+# for form in robot:   # __iter__
+#     print(form)
+#
+# print(robot.move())  # зависит от current_form
+
+
+
+
+                                    #Homework C-8
+# class Vehicles:
+#     def start(self):
+#         print('Vehicles starting')
+#
+#
+# class Car(Vehicles):
+#     def start(self):
+#         super().start()
+#         print('Car starting')
+#
+# class ElectricCar(Vehicles):
+#     def start(self):
+#         super().start()
+#
+#
+#
+# class Tesla(ElectricCar, Car):
+#     def start(self):
+#         super().start()
+#         print('Tesla ready')
+
+# print(Tesla.mro())
+# tesla1 = Tesla()
+# tesla1.start()
+
+
+
+
+                                                #Homework C-9
+# class BaseView:
+#     def render(self):
+#         print("Template render")
+#
+# class LoggingMixin:
+#     def render(self):
+#         print("Log: start")
+#         super().render()
+#         print("Log: end")
+#
+# class AuthRequiredMixin:
+#     def __init__(self, authed=True):
+#         self.authed = authed
+#
+#     def render(self):
+#         if self.authed:
+#             print("Auth OK")
+#             super().render()
+#         else:
+#             print("Access denied")
+#
+#
+# class AdminPageView(LoggingMixin, AuthRequiredMixin, BaseView):
+#     def __init__(self, authed=True):
+#         self.authed = authed
+#         super().__init__(authed==authed)
+#
+#     def render(self):
+#         print("Admin page render start")
+#         super().render()
+#         print("Admin page render end")
+#
+# print('\nПри авторизованном:')
+# admin_page = AdminPageView(authed=True)
+# admin_page.render()
+#
+# print('\nПри неавторизованном:')
+# admin_page = AdminPageView(authed=False)
+# admin_page.render()
+
+
+
+
+                                                #Homework C-10:
+# class User:
+#     def __init__(self,username,email, password):
+#         self.username = username
+#         self.email = email
+#         self.__password = password
+#         self.is_blocked = False
+#
+#     def check_password(self, password):
+#         if password == self.__password:
+#             return True
+#         return False
+#
+#     def set_password(self, new_password):
+#         if new_password == '':
+#             print('Пароль не может быть пустым')
+#             return
+#         if len(new_password) < 4:
+#             print('Пароль слишком короткий')
+#             return
+#         self.__password = new_password
+#         print('Пароль успешно изменён')
+#
+#
+#     def __str__(self):
+#         return self.username
+#
+#     @staticmethod
+#     def validate_email(email):
+#         if email < '':
+#             raise ValueError('Error!')
+#         return True
+#
+# class Admin(User):
+#     def __init__(self, username, email, password):
+#         super().__init__(username, email, password)
+#         self.users = []
+#
+#     def add_user(self, user):
+#         self.users.append(user)
+#
+#     def block(self, user):
+#         user.is_blocked = True
+#         print(f"🚫 Пользователь {user.username} заблокирован")
+#
+#     def unblock(self, user):
+#         user.is_blocked = False
+#         print(f"✅ Пользователь {user.username} разблокирован")
+#
+#     def show_users(self):
+#         print("\n📋 Список пользователей:")
+#         for user in self.users:
+#             print(user)
+#
+#
+# # ====== ТЕСТИРОВАНИЕ ======
+#
+# admin = Admin("Admin", "admin@mail.com", "admin123")
+#
+# user1 = User("Ali", "ali@mail.com", "1111")
+# user2 = User("Sara", "sara@mail.com", "2222")
+# user3 = User("John", "john@mail.com", "3333")
+#
+# admin.add_user(user1)
+# admin.add_user(user2)
+# admin.add_user(user3)
+#
+# admin.show_users()
+#
+# admin.block(user2)
+#
+# user2.set_password("9999")   # нельзя — заблокирован
+# user1.set_password("abcd")   # можно
+#
+# admin.unblock(user2)
+# user2.set_password("9999")   # теперь можно
+#
+# admin.show_users()
+
+
+
+
+
+                                                #Homework C-11:
+# class Product:
+#     def __init__(self, id, name, price):
+#         self.id = id
+#         self.name = name
+#         self.price = price
+#
+#     def __str__(self):
+#         return f" {self.name} - {self.price} com"
+#
+#
+#     def __eq__(self, other):
+#         if not isinstance(other, Product):
+#             return False
+#
+#     def __hash__(self):
+#         return hash(self.id)
+#
+#
+# class Cart:
+#     def __init__(self):
+#         self.products = []
+#
+#     def add(self, product):
+#         self.products.append(product)
+#         print(f"Добавлен товар: {product}")
+#
+#     def remove(self, product):
+#         if product in self.products:
+#             self.products.remove(product)
+#             print(f"Удалён товар: {product}")
+#         else:
+#             print("Товар не найден в корзине")
+#
+#
+#     def total_price(self):
+#         return sum(product.price for product in self.products)
+#
+#     def __len__(self):
+#         return len(self.products)
+#
+#     def __iter__(self):
+#         return iter(self.products)
+#
+#
+# class Order(Cart):
+#     def __init__(self , cart):
+#         super().__init__()
+#         self.cart = cart
+#         self.total = cart.total_price()
+#         self.status = "created"
+#
+#     def pay(self):
+#         if self.status == "paid":
+#             self.status = "paid"
+#             print("Заказ оплачен")
+#         else:
+#             print("Заказ уже оплачен или отправлен")
+#
+#
+#     def ship(self):
+#         if self.status == "paid":
+#             self.status = "shipped"
+#             print("Заказ отправлен")
+#         else:
+#             print("Заказ нельзя отправить")
+#
+#
+# # ===== ТЕСТИРОВАНИЕ =====
+#
+# # Товары
+# p1 = Product(1, "Чехол", 1200)
+# p2 = Product(2, "Зарядка", 1500)
+# p3 = Product(3, "Наушники", 2500)
+#
+# # Корзина
+# cart = Cart()
+# cart.add(p1)
+# cart.add(p2)
+# cart.add(p3)
+#
+# print("\nТовары в корзине:")
+# for item in cart:
+#     print(item)
+#
+# print(f"\nКоличество товаров: {len(cart)}")
+# print(f"Итоговая сумма: {cart.total_price()} сом")
+#
+# # Заказ
+# order = Order(cart)
+# print(f"\nСтатус заказа: {order.status}")
+# order.pay()
+# print(f"Статус заказа: {order.status}")
+# order.ship()
+# print(f"Статус заказа: {order.status}")
+
+
+
+
+                                        #Homework A-11:
+# class Account:
+#     def __init__(self,username, balance=0):
+#         self.username = username
+#         self.__balance = balance
+#
+#
+#     def deposit(self,amount):
+#         if amount > 0:
+#             self.__balance += amount
+#             print(f'{self.username} получил деньги')
+#
+#
+#     def withdraw(self,amount):
+#         if amount > self.__balance:
+#             self.__balance -= amount
+#         else:
+#             print("Недостаточно средств")
+#
+#
+#     def check_balance(self):
+#         return self.__balance
+#
+# class SavingsAccount(Account):
+#     def __init__(self,username,balance=0, interest_rate=0.05):
+#         super().__init__(username, balance)
+#         self.interest_rate = interest_rate
+#
+#
+#     def add_interest(self):
+#         interest = self.check_balance() * self.interest_rate
+#         self.deposit(interest)
+#
+#
+# class CreditAccount(Account):
+#     def __init__(self,username,balance=0, limit=10000):
+#         super().__init__(username, balance)
+#         self.limit = limit
+#
+#
+#     def withdraw(self,amount):
+#         if self.check_balance() - amount >= -self.limit:
+#             new_balance = self.check_balance() - amount
+#             self._Account__deposit = new_balance
+#         else:
+#             print("Превышен кредитный лимит")
+#
+#
+# savings = SavingsAccount("Анна", 10000)
+# credit = CreditAccount("Иван", 5000, 15000)
+#
+# savings.deposit(2000)
+# credit.deposit(3000)
+#
+# savings.withdraw(3000)
+# savings.withdraw(4000)
+#
+# credit.withdraw(5000)
+# credit.withdraw(4000)
+#
+# savings.add_interest()
+
+
+
+
+
+                                            #Homework A-12:
+# class Transport:
+#     def __init__(self, name, speed, capacity):
+#         self.name = name
+#         self.speed = speed
+#         self.capacity = capacity
+#
+#     def move(self):
+#         print("Moving Car")
+#
+#     def __str__(self):
+#         return f'Name: {self.name}, Speed : {self.speed}, Capacity : {self.capacity}'
+#
+# class Car(Transport):
+#     def move(self):
+#         print("Едет по дороге")
+#
+#
+# class Bus(Transport):
+#     def move(self):
+#         print('Перевозит пассажиров')
+#
+#
+# class Train(Transport):
+#     def move(self):
+#         print('Движется по рельсам')
+#
+#
+# supra = Car('Supra MK4', 440, 2)
+# bus_42 = Bus('Bus 42', 120, 35)
+# train243 = Train('Train 243', 1200, 350)
+#
+# transports = [supra, bus_42, train243]
+#
+# for t in transports:
+#     print(t)
+#     t.move()
+
+
+
+
+                                            #Homework A-13:
+# from datetime import datetime
+#
+# class Message:
+#     def __init__(self, text, sender, receiver):
+#         self.text = text
+#         self.sender = sender
+#         self.receiver = receiver
+#         self.time = datetime.now()
+#
+#     def __str__(self):
+#         return f"[{self.time:%H:%M}] {self.sender.name} -> {self.receiver.name}: {self.text}"
+#
+# class User:
+#     def __init__(self, name):
+#         self.name = name
+#         self.received_messages = []
+#
+#     def send_message(self, chat, receiver, text):
+#         chat.send(self, receiver, text)
+#
+#
+# class Chat:
+#     def __init__(self, name):
+#         self.name = name
+#         self.users = []
+#         self.messages = []
+#
+#
+#     def register(self, user):
+#         self.users.append(user)
+#
+#
+#     def send(self, sender, receiver, text):
+#         if sender not in self.users or receiver not in self.users:
+#             print('Один из пользователей не зарегистрирован')
+#             return
+#
+#         message = Message(text, sender, receiver)
+#
+#         self.messages.append(message)
+#         receiver.received_messages.append(message)
+#
+#
+#     def history(self, user):
+#         for message in self.messages:
+#             if message.sender == user or message.receiver == user:
+#                 print(message)
+#
+#
+# # создаём чат
+# chat = Chat('dfdfd')
+#
+# # создаём пользователей
+# alice = User("Alice")
+# bob = User("Bob")
+# charlie = User("Charlie")
+#
+# # регистрируем
+# chat.register(alice)
+# chat.register(bob)
+# chat.register(charlie)
+#
+# alice.send_message(chat, bob, "Привет, Боб!")
+# bob.send_message(chat, alice, "Привет, Алиса!")
+# charlie.send_message(chat, alice, "Как дела?")
+#
+# print("История сообщений Alice:")
+# chat.history(alice)
+
+
+
+
+
+
+
+                                            #Homework A-13:
+# class People:
+#     def __init__(self, name, age):
+#         self.name = name
+#         self.age = age
+#
+#     def say_hi(self):
+#         print(f'Hello, my name is{self.name}! i`m {self.age} years old')
+#
+# people1 = People("Alinur", 18)
+# people1.say_hi()
+
+
+
+
+
+                                        #Homework A-14:
+# class PLane:
+#     def __init__(self, brand, speed=0):
+#         self.brand = brand
+#         self.speed = speed
+#
+#
+#     def accelerate(self, value):
+#         self.speed += value
+#         print(f'Name: {self.brand}, ускорилась на {value}. Текущая скорость:  {self.speed}')
+#
+#
+#     def brake(self, value):
+#         self.speed -= value
+#         if self.speed < 0:
+#             self.speed = 0
+#         print(f"Name: {self.brand} затормозила на {value}. Текущая скорость: {self.speed}")
+#
+# plane1 = PLane('B-55', 2000)
+# plane1.accelerate(30)
+# plane1.brake(50)
+
+
+
+
+                                    #Homework A-15:
+# class Student:
+#     school_name = "Sunrise High School"
+#
+#     def __init__(self, name):
+#         self.name = name
+#
+#     def info(self):
+#          print(f'Name School: {Student.school_name}, name student: {self.name}')
+#
+# student1 = Student('Alinur')
+# student2 = Student('Bob')
+# student1.info()
+# student2.info()
+#
+# Student.school_name = "KNU"
+# student1.info()
+# student2.info()
+
+
+
+
+
+                                                #Homework A-16:
+# class Animal:
+#     def make_sound(self):
+#         pass
+#
+# class Dog(Animal):
+#     def make_sound(self):
+#         print('Woof Woof')
+#
+# class Cat(Animal):
+#     def make_sound(self):
+#         print('Meow Meow')
+#
+# dog1 = Dog()
+# dog1.make_sound()
+#
+# cat1 = Cat()
+# cat1.make_sound()
+
+
+
+
+
+                                                #Homework A-17:
+# class Author:
+#     def __init__(self, name, birth_date):
+#         self.name = name
+#         self.birth_date = birth_date
+#
+#     def info(self):
+#         print(f'My name is {self.name}, my birth day {self.birth_date}')
+#
+# class Book:
+#     def __init__(self, title, author):
+#         self.title = title
+#         self.author = author
+#
+#     def info(self):
+#         print(f'Title: {self.title}, author: {self.author.info()}')
+#
+# author1 = Author('Alinur', '09.11.2004')
+# book1 = Book('Python', author1)
+# print(book1.info())
+#
+# author1.name = "Л. Н. Толстой"
+# print(book1.info())
+
+
+
+
+
+
+
+                                            #Homework A-18:
+# class User:
+#     def __init__(self, username, email):
+#         self.username = username
+#         self.email = email
+#
+#     def info(self):
+#         print(f"Name: {self.username}, Email: {self.email}")
+#
+# class Admin(User):
+#     def ban_user(self, user):
+#         print(f'Admin block: {user.username}')
+#
+# user1 = User("alex", "alex@mail.com")
+# user2 = User("john", "john@mail.com")
+#
+# admin = Admin("admin", "admin@mail.com")
+#
+# user1.info()
+# admin.info()
+#
+# admin.ban_user(user2)
+
+
+
+
+
+
+
+                                                #Homework A-18:
+# class Product:
+#     def __init__(self, name, price):
+#         self.name = name
+#         self.price = price
+#
+#     def apply_discount(self, precent):
+#         self.price -= self.price * precent / 100
+#         return self
+#
+# class Store:
+#     def __init__(self):
+#         self.products = []
+#
+#     def add_product(self, product):
+#         self.products.append(product)
+#
+#     def show_products(self):
+#         for product in self.products:
+#             print(f'{product.name}:, {product.price}')
+#
+# phone = Product("iPhone", 100000)
+# laptop = Product("MacBook", 180000)
+# phone.apply_discount(10)
+#
+# store = Store()
+# store.add_product(phone)
+# store.add_product(laptop)
+#
+# store.show_products()
+
+
+
+
+
+
+
+                                        #Homework A-19:
+# class Employee:
+#     def __init__(self, name, base_salary):
+#         self.name = name
+#         self.base_salary = base_salary
+#
+#
+#     def calculate_salary(self):
+#         return self.base_salary
+#
+# class Manager(Employee):
+#     def calculate_salary(self):
+#         return self.base_salary + 2000
+#
+# class Developer(Employee):
+#     def calculate_salary(self):
+#         return self.base_salary * 1.5
+#
+# emp = Employee("Alex", 50000)
+# print(emp.calculate_salary())
+#
+# mgr = Manager("Bob", 60000)
+# print(mgr.calculate_salary())
+#
+# dev = Developer("Sara", 70000)
+# print(dev.calculate_salary())
+#
+
+
+
+
+
+                                                #Homework A-19:
+# class Book:
+#     def __init__(self, title, author):
+#         self.title = title
+#         self.author = author
+#
+# class Library:
+#     def __init__(self):
+#         self.books = []
+#
+#     def add_book(self, book):
+#         self.books.append(book)
+#
+#     def show_books(self):
+#         for book in self.books:
+#             print(f'{book.title} - {book.author}')
+#
+# book1 = Book("1984", "George Orwell")
+# book2 = Book("Dune", "Frank Herbert")
+#
+# library = Library()
+# library.add_book(book1)
+# library.add_book(book2)
+# library.show_books()
+
+
+
+
+
+
+
+                                                #Homework A-20:
+# class Character:
+#     def __init__(self, name, health):
+#         self.name = name
+#         self.health = health
+#
+#     def attack(self, target):
+#         self.health -= 10
+#
+# class Warrior(Character):
+#     def attack(self, target):
+#         target.health -= 20
+#
+# class Mage(Character):
+#     def attack(self, target):
+#         target.health -= 30
+#
+# warrior = Warrior("Thor", 100)
+# mage = Mage("Merlin", 80)
+#
+# warrior.attack(mage)
+# mage.attack(warrior)
+# print(warrior.health)
+# print(mage.health)
+
+
+
+                                            #Homework A-21:
+# class Flayer:
+#     def fly(self):
+#         print("fly")
+#
+# class Swimmer:
+#     def swim(self):
+#         print("swimm")
+#
+# class Duck(Flayer, Swimmer):
+#     pass
+#
+# duck = Duck()
+# duck.fly()
+# duck.swim()
+
+
+
+
+
+
+                                                #Homework A-22:
+# class User:
+#     user_count = 0
+#
+#     def __init__(self, name, email):
+#         self.name = name
+#         self.email = email
+#
+#
+#     def __str__(self):
+#         return f'Name: {self.name}, Email: {self.email}'
+#
+#     @classmethod
+#     def create_user(cls, name, email):
+#         cls.user_count += 1
+#         return cls(name, email)
+#
+# user1 = User.create_user("Alice", "alice@example.com")
+# user2 = User.create_user("Bob", "bob@example.com")
+#
+# print(user1)
+# print(user2)
+#
+# print("Всего пользователей:", User.user_count)
+
+
+
+
+
+                                            #Homework A-23:
+# class Cart:
+#     def __init__(self):
+#         self.products = []
+#
+#     def add_outcome(self, outcome):
+#         self.products.append(outcome)
+#
+#     def remove_outcome(self, outcome):
+#        if outcome in self.products:
+#            self.products.remove(outcome)
+#
+#     def __len__(self):
+#         return len(self.products)
+#
+#     def __str__(self):
+#         if not self.products:
+#             return "Корзина пуста"
+#         result = 'Корзина:\n'
+#         for idx, outcome in enumerate(self.products, start=1):
+#             result += f"{idx}. {outcome}\n"
+#         return result.strip()
+#
+# cart = Cart()
+# cart.add_outcome("Ноутбук")
+# cart.add_outcome("Мышь")
+# cart.add_outcome("Клавиатура")
+#
+# print(cart)
+# print("Количество товаров в корзине:", len(cart))
+#
+# cart.remove_outcome("Мышь")
+# print(cart)
+# print("Количество товаров в корзине:", len(cart))
+
+
+
+
+
+
+                                                #Homework A-24:
+# import re
+#
+# class Utils:
+#     @staticmethod
+#     def is_valid_email(email):
+#         pattern = r"[^@]+@[^@]+\.[^@]+"
+#         return re.match(pattern, email) is not None
+#
+#     @staticmethod
+#     def is_strong_password(password):
+#         if len(password) < 8:
+#             return False
+#         if not re.search(r'\d', password):
+#             return False
+#         if not re.search(r'[A-Z]', password):
+#             return False
+#         return True
+#
+# print(Utils.is_valid_email("alice@example.com"))   # True
+# print(Utils.is_valid_email("invalid_email"))       # False
+#
+# print(Utils.is_strong_password("Pass1234"))        # True
+# print(Utils.is_strong_password("weak"))           # False
+
+
+
+
+                                        #Homework A-25:
+# class Logger:
+#     logs = []
+#
+#     @classmethod
+#     def add_log(cls, message):
+#         cls.logs.append(message)
+#
+#     def __str__(self):
+#         if not Logger.logs:
+#             return "Логов пока нет"
+#         result = 'История логов:\n'
+#         for idx, log in enumerate(Logger.logs, start=1):
+#             result += f'{idx}. {log}\n'
+#         return result.strip()
+#
+#
+# # Добавляем записи в лог
+# Logger.add_log("Пользователь Alice зарегистрирован")
+# Logger.add_log("Пользователь Bob вошёл в систему")
+# Logger.add_log("Заказ №123 создан")
+#
+# # Создаём объект Logger для вывода
+# logger = Logger()
+#
+# print(logger)
+
+
+
+                                                #Homework A-26:
+# class Flyable:
+#     def fly(self):
+#        return f'{self.name} fly'
+#
+# class Swimmable:
+#     def swim(self):
+#         return f'{self.name} swim'
+#
+# class Character:
+#     def __init__(self, name, health):
+#         self.name = name
+#         self.health = health
+#
+#     def __str__(self):
+#         return f"Name: {self.name}, health: {self.health}"
+#
+#     def __len__(self):
+#         return len(self.name)
+#
+#     def __eq__(self, other):
+#         if isinstance(other, Character):
+#             return self.name == other.name and self.health == other.health
+#         return False
+#
+# class Duck(Character, Flyable, Swimmable):
+#     pass
+#
+#
+# class Fish(Character, Swimmable):
+#     pass
+#
+#
+# class Bird(Character, Flyable):
+#     pass
+#
+# duck = Duck("Утка Дональд", 100)
+# fish = Fish("Рыбка Немо", 50)
+# bird = Bird("Птица Чирик", 80)
+#
+# # магический метод __str__
+# print(duck)
+# print(fish)
+# print(bird)
+#
+# # возможности миксинов
+# print(duck.fly())
+# print(duck.swim())
+# print(fish.swim())
+# print(bird.fly())
+#
+# # магический метод __len__ для здоровья
+# print(f"Здоровье утки: {len(duck)}")
+#
+# # магический метод __eq__
+# duck2 = Duck("Утка Дональд", 100)
+# print("duck == duck2:", duck == duck2)
+# print(Duck.mro())
+
+
+
+                                        #Homework A-27
+# class Book:
+#     def __init__(self, title, author):
+#         self.title = title
+#         self.author = author
+
+#     def __str__(self):
+#         return f"Name: {self.title} author: {self.author}"
+
+# book1 = Book("1984", "George Orwell")
+# book2 = Book("Dune", "Frank Herbert")
+# print(book1)
+#print(book2)
+
+
+
+
+#----------------------------------------------------------------------------------------------------------------
+#----------------------------------------------------------------------------------------------------------------
+
+
+
+
+
+               # 🧠 Урок 5 — Виртуальная среда, модули Python, свои модули, pip и Git
+                #Урок 5: Организация проекта, Виртуальные среды и Контроль версий
+
+# Объясняю, как для ребёнка:
+# Представь, что ты художник. У тебя:
+# Разные картины (проекты) — их нужно хранить отдельно, чтобы краски не смешивались (виртуальные среды)
+# Краски из магазина (внешние библиотеки) — их можно купить и использовать (установка модулей)
+# Свои авторские краски (собственные модули) — ты их сам создал
+# Фотографии процесса (Git) — чтобы видеть, как менялась картина, и возвращаться к старым версиям
+
+                            #A-1: Виртуальные среды (Virtual Environments)
+# Зачем нужны? Чтобы изолировать зависимости разных проектов.
+# Аналогия: У тебя два рецепта:
+# Рецепт 1: нужен сахар
+# Рецепт 2: сахар НЕ нужен
+# Если положишь сахар на общую полку — он будет доступен для обоих рецептов.
+# Виртуальная среда — это отдельная полка для каждого рецепта.
+# Создание виртуальной среды:
+# bash
+# # В командной строке (терминале)
+#
+# # 1. Переходим в папку проекта
+# cd C:/Users/ТвоеИмя/my_project
+#
+# # 2. Создаём виртуальную среду
+# python -m venv venv  # Создаст папку 'venv' с изолированным Python
+#
+# # 3. Активируем виртуальную среду
+# # Для Windows:
+# venv\Scripts\activate
+# # Для Mac/Linux:
+# source venv/bin/activate
+#
+# # Теперь в начале строки появится (venv) - значит среда активирована
+# (venv) C:/Users/ТвоеИмя/my_project>
+#
+# # 4. Деактивация среды
+# deactivate
+# Что внутри папки venv?
+# text
+# venv/
+# ├── Scripts/      # Исполняемые файлы (activate, python.exe)
+# ├── Lib/          # Установленные библиотеки (только для этого проекта)
+# └── Include/      # Заголовочные файлы
+
+
+
+                    #🔥A-2. Виртуальная среда (venv) — объяснение как ребёнку
+
+# Представь, что Python — это кухня.
+# А виртуальная среда — отдельная маленькая кухня, где лежат только те продукты, которые нужны для конкретного блюда.
+#
+# 👉 Почему это важно?
+# Потому что:
+# один проект может использовать библиотеку v1.0
+# а другой — ту же библиотеку, но v5.0
+# И они не должны мешать друг другу.
+# Поэтому мы создаём маленькую личную кухню → виртуальную среду.
+#
+# ✔️ Как создать виртуальную среду в Windows
+# Открой терминал/PowerShell:
+# python -m venv venv
+# Появится папка venv — это твоя маленькая кухня.
+#
+# ✔️ Как её включить:
+# venv\Scripts\activate
+# После активации ты увидишь:
+# (venv)
+# Это как индикатор — ты внутри своей маленькой кухни.
+#
+# ✔️ Как выключить:
+# deactivate
+
+
+
+                                            #B-1: Встроенные модули Python
+# Python уже имеет много полезных модулей "из коробки". Это как инструменты в твоём рюкзаке.
+# Примеры полезных встроенных модулей:
+# # 1. Модуль os - работа с операционной системой
+# import os
+#
+# # Узнать текущую папку
+# print("Текущая папка:", os.getcwd())
+#
+# # Создать новую папку
+# os.makedirs("my_folder", exist_ok=True)
+#
+# # Проверить, существует ли файл
+# if os.path.exists("robots.py"):
+#     print("Файл robots.py существует!")
+#
+# # Список файлов в папке
+# files = os.listdir(".")
+# print("Файлы в папке:", files)
+#
+# # 2. Модуль sys - работа с интерпретатором Python
+# import sys
+#
+# # Пути, где Python ищет модули
+# print("Пути поиска модулей:", sys.path)
+#
+# # Аргументы командной строки
+# print("Аргументы:", sys.argv)
+#
+# # Версия Python
+# print("Версия Python:", sys.version)
+#
+# # 3. Модуль math - математические функции
+# import math
+#
+# print("Квадратный корень из 16:", math.sqrt(16))
+# print("Число π:", math.pi)
+# print("Синус 90 градусов:", math.sin(math.radians(90)))
+#
+# # 4. Модуль datetime - работа с датой и временем
+# from datetime import datetime, timedelta
+#
+# now = datetime.now()
+# print("Сейчас:", now)
+# print("Год:", now.year)
+# print("Месяц:", now.month)
+# print("День:", now.day)
+#
+# # Завтра
+# tomorrow = now + timedelta(days=1)
+# print("Завтра:", tomorrow)
+#
+# # Форматирование даты
+# print("Форматированная дата:", now.strftime("%d.%m.%Y %H:%M:%S"))
+#
+# # 5. Модуль random - случайные числа
+# import random
+#
+# # Случайное число от 1 до 10
+# print("Случайное число:", random.randint(1, 10))
+#
+# # Выбор случайного элемента из списка
+# robots = ["R2-D2", "Валл-И", "Ева", "Оптимус"]
+# print("Случайный робот:", random.choice(robots))
+#
+# # Перемешать список
+# random.shuffle(robots)
+# print("Перемешанный список:", robots)
+#
+# # 6. Модуль json - работа с JSON (очень важно для API!)
+# import json
+#
+# # Данные Python → JSON строка
+# robot_data = {
+#     "name": "R2-D2",
+#     "type": "астромеханик",
+#     "height": 0.96,
+#     "skills": ["пилотирование", "ремонт", "хакерство"]
+# }
+#
+# json_string = json.dumps(robot_data, ensure_ascii=False, indent=2)
+# print("JSON строка:")
+# print(json_string)
+#
+# # JSON строка → данные Python
+# parsed_data = json.loads(json_string)
+# print("\nИмя робота из JSON:", parsed_data["name"])
+#
+# # Сохранение в файл
+# with open("robot.json", "w", encoding="utf-8") as f:
+#     json.dump(robot_data, f, ensure_ascii=False, indent=2)
+
+
+
+                                #🔥B-2. Модули Python — как дитю объясняю
+# Модуль — это файл с кодом, который можно использовать в другом файле.
+#
+# Например:
+# Ты создал файл math_tools.py:
+#
+# def add(a, b):
+#     return a + b
+#
+# def mul(a, b):
+#     return a * b
+#
+# Теперь в другом файле можно подключить:
+# import math_tools
+#
+# print(math_tools.add(2, 3))
+#
+# Это как отдельный инструмент:
+# 📦 один раз написал — много раз используешь
+
+
+
+                                            #C-1: Создание собственных модулей
+# Модуль — это просто файл с расширением.py.Его можно импортировать в других файлах.
+# Структура проекта:
+# my_robots_project /
+# ├── venv /  # Виртуальная среда
+# ├── robots /  # Пакет (папка с модулями)
+# │   ├── __init__.py  # Файл, делающий папку пакетом
+# │   ├── base.py  # Базовые классы
+# │   ├── specialized.py  # Специализированные роботы
+# │   └── utils.py  # Вспомогательные функции
+# ├── data /  # Данные
+# │   └── robots.json
+# ├── tests /  # Тесты
+# │   └── test_robots.py
+# ├── main.py  # Главный файл
+# └── requirements.txt  # Зависимости
+# Пример создания модуля:
+# robots / base.py:
+#
+# """Базовый модуль для роботов"""
+# class BaseRobot:
+#     def __init__(self, name):
+#         self.name = name
+#
+#     def introduce(self):
+#         return f"Я робот {self.name}"
+#
+# def create_default_robot():
+#     """Функция для создания робота по умолчанию"""
+#     return BaseRobot("Безымянный")
+#
+# robots / specialized.py:
+#
+# """Модуль специализированных роботов"""
+# from .base import BaseRobot  # Импорт из того же пакета
+#
+# class FlyingRobot(BaseRobot):
+#     def fly(self):
+#         return f"{self.name}: Лечу!"
+#
+# main.py:
+#
+# """Главный файл проекта"""
+# # Разные способы импорта
+#
+# # 1. Импорт всего модуля
+# import robots.base
+#
+# r1 = robots.base.BaseRobot("Робот1")
+# print(r1.introduce())
+#
+# # 2. Импорт с псевдонимом
+# import robots.specialized as sp
+#
+# r2 = sp.FlyingRobot("Робот2")
+# print(r2.fly())
+#
+# # 3. Импорт конкретных классов
+# from robots.base import BaseRobot, create_default_robot
+#
+# r3 = BaseRobot("Робот3")
+# r4 = create_default_robot()
+#
+# # 4. Импорт всего (не рекомендуется!)
+# # from robots.base import *
+# robots / init.py:
+#
+# """
+# Пакет robots.
+# Здесь можно определить, что импортируется при from robots import *
+# """
+# from .base import BaseRobot
+# from .specialized import FlyingRobot
+#
+# # Можно задать переменную __all__ для контроля импорта
+# __all__ = ['BaseRobot', 'FlyingRobot']
+#
+# # Можно задать версию пакета
+# __version__ = "1.0.0"
+
+
+
+
+                                    #🔥C-2. Внешние модули (устанавливаются через pip)
+# pip — это программа, которая устанавливает библиотеки из интернета.
+# Например, хочешь установить библиотеку requests:
+# pip install requests
+#
+# Потом ты можешь её использовать:
+# import requests
+#
+# response = requests.get("https://google.com")
+# print(response.status_code)
+
+
+
+                                #D-1: Внешние модули и их установка
+# Внешние модули устанавливаются из интернета. Самый популярный репозиторий — PyPI (Python Package Index).
+# Установка модулей:
+# bash
+# # Активируем виртуальную среду
+# venv\Scripts\activate
+#
+# # Устанавливаем модули
+# pip install requests       # Для HTTP-запросов
+# pip install numpy         # Для научных вычислений
+# pip install pandas        # Для работы с таблицами
+# pip install matplotlib    # Для графиков
+# pip install flask         # Для веб-приложений
+#
+# # Установка конкретной версии
+# pip install requests==2.28.1
+#
+# # Просмотр установленных пакетов
+# pip list
+#
+# # Поиск пакета
+# pip search "robot"
+#
+# # Удаление пакета
+# pip uninstall requests
+#
+# # Сохранение зависимостей в файл
+# pip freeze > requirements.txt
+#
+# # Установка из файла requirements.txt
+# pip install -r requirements.txt
+# Пример использования внешнего модуля:
+# # Установи сначала: pip install requests
+# import requests
+#
+# # Получение данных из интернета
+# response = requests.get("https://api.github.com")
+# print("Статус:", response.status_code)
+# print("Заголовки:", response.headers['content-type'])
+# print("Кодировка:", response.encoding)
+#
+# # Получение JSON данных
+# data = response.json()
+# print("Текущий пользователь GitHub:", data['current_user_url'])
+#
+# # Создание робота через API (пример)
+# robot_data = {"name": "НовыйРобот", "type": "исследователь"}
+# response = requests.post("https://api.example.com/robots", json=robot_data)
+# print("Робот создан:", response.json())
+
+
+
+                            #🔥 D-2. Использование собственных модулей (очень важно!)
+# 📌 Правило:
+# Модуль = файл .py
+# Пакет = папка, где есть файл init.py
+#
+# Пример структуры:
+# project/
+#     venv/
+#     utils/
+#         __init__.py
+#         helpers.py
+#     main.py
+#
+# В main.py:
+# from utils.helpers import greet
+#
+# greet("Fayizdin")
+
+
+
+
+                                        #E-1: Основы Git — система контроля версий
+# Git — это система, которая запоминает все изменения в коде. Как "машина времени" для твоего проекта.
+#
+# Основные команды Git:
+# bash
+# # 1. Инициализация репозитория
+# git init  # Создаёт скрытую папку .git
+#
+# # 2. Проверка статуса
+# git status  # Показывает изменённые файлы
+#
+# # 3. Добавление файлов в "промежуточную область"
+# git add main.py           # Добавить конкретный файл
+# git add .                 # Добавить ВСЕ файлы
+# git add robots/*.py      # Добавить все .py файлы из папки robots
+#
+# # 4. Создание коммита (сохранение версии)
+# git commit -m "Добавил базовых роботов"  # -m - сообщение
+#
+# # 5. Просмотр истории
+# git log                  # Вся история
+# git log --oneline       # Краткая история
+# git log --graph         # История с ветками
+#
+# # 6. Отмена изменений
+# git checkout -- file.py  # Отмена изменений в файле
+# git reset HEAD file.py   # Убрать файл из промежуточной области
+#
+# # 7. Работа с ветками
+# git branch              # Список веток
+# git branch new-feature  # Создать ветку
+# git checkout new-feature # Перейти в ветку
+# git checkout -b new-feature # Создать и перейти
+#
+# # 8. Слияние веток
+# git checkout main       # Перейти в main
+# git merge new-feature   # Влить изменения из new-feature
+#
+# # 9. Удалённые репозитории (GitHub, GitLab)
+# git remote add origin https://github.com/username/repo.git
+# git push -u origin main  # Отправить изменения на GitHub
+# git pull origin main     # Загрузить изменения с GitHub
+# git clone https://github.com/username/repo.git  # Скачать репозиторий
+# Типичный рабочий процесс:
+# bash
+# # День 1: Начинаем проект
+# git init
+# git add .
+# git commit -m "Первоначальный коммит: базовая структура"
+# git branch develop
+# git checkout develop
+#
+# # День 2: Добавляем фичу
+# # ... пишем код ...
+# git add .
+# git commit -m "Добавлен класс RobotFactory"
+# git push origin develop
+#
+# # День 3: Исправляем баг
+# # ... исправляем ошибку ...
+# git add .
+# git commit -m "Исправлена ошибка в методе calculate_power"
+# git push origin develop
+#
+# # День 4: Вливаем в основную ветку
+# git checkout main
+# git merge develop
+# git push origin main
+# Файл .gitignore:
+# Создай файл .gitignore в корне проекта, чтобы Git игнорировал ненужные файлы:
+#
+# # Виртуальные среды
+# venv/
+# .env/
+#
+# # Файлы Python
+# __pycache__/
+# *.pyc
+# *.pyo
+# *.pyd
+#
+# # IDE
+# .vscode/
+# .idea/
+# *.swp
+# *.swo
+#
+# # Операционные системы
+# .DS_Store
+# Thumbs.db
+#
+# # Логи и данные
+# *.log
+# *.sqlite3
+# *.db
+#
+# # Временные файлы
+# temp/
+# tmp/
+
+
+
+                                                #🔥F-1. Основы Git — как ребёнку
+# Представь, что Git — это машина времени для твоего кода.
+# Ты можешь:
+# сохранить текущую версию (commit)
+# вернуться назад, если что-то сломал
+# отправить проект в интернет (GitHub)
+#
+# Самые важные команды:
+# Создать репозиторий:
+# git init
+#
+# Добавить файлы:
+# git add .
+#
+# Сохранить:
+# git commit -m "first commit"
+#
+# Посмотреть историю:
+# git log
+#
+# Подключить GitHub:
+# git remote add origin <URL>
+# git push -u origin main
+
+
+
+                                            #F-2: Полный пример проекта
+                                        # Давай создадим полноценный проект снуля!
+#
+# Шаг 1: Создаём структуру проекта
+# bash
+# # В командной строке
+# mkdir
+# my_robots_project
+# cd
+# my_robots_project
+#
+# # Создаём виртуальную среду
+# python - m
+# venv
+# venv
+# venv\Scripts\activate  # Для Windows
+#
+# # Инициализируем Git
+# git
+# init
+#
+# # Создаём структуру папок
+# mkdir
+# robots
+# data
+# tests
+# touch
+# main.py
+# README.md
+# requirements.txt.gitignore
+# touch
+# robots / __init__.py
+# robots / base.py
+# robots / factory.py
+# touch
+# tests / test_base.py
+#
+# Шаг 2: Настраиваем.gitignore
+# Создай файл.gitignore с содержимым из части 5 выше.
+#
+# Шаг 3: Пишем код
+# robots / base.py:
+#
+# class BaseRobot:
+#     def __init__(self, name, model):
+#         self.name = name
+#         self.model = model
+#         self._energy = 100
+#
+#     def __str__(self):
+#         return f"{self.name} ({self.model})"
+#
+#     @property
+#     def energy_percentage(self):
+#         return f"{self._energy}%"
+#
+#     def recharge(self):
+#         self._energy = 100
+#         return "Заряжен!"
+#
+# robots / factory.py:
+#
+# from .base import BaseRobot
+# import random
+#
+# class RobotFactory:
+#     models = ["T-100", "XJ-9", "Bender", "R2-D2"]
+#     names = ["Арнольд", "Дженни", "Бендер", "Артуро"]
+#
+#     @classmethod
+#     def create_random(cls):
+#         name = random.choice(cls.names)
+#         model = random.choice(cls.models)
+#         return BaseRobot(name, model)
+#
+#     @staticmethod
+#     def validate_robot(robot):
+#         return hasattr(robot, 'name') and hasattr(robot, 'model')
+#
+# main.py:
+# # !/usr/bin/env python3
+# """
+# Главный модуль проекта роботов
+# """
+# import json
+# from robots.base import BaseRobot
+# from robots.factory import RobotFactory
+#
+#
+# def main():
+#     print("=== Запуск фабрики роботов ===")
+#
+#     # Создаём роботов
+#     robots = []
+#     for i in range(3):
+#         robot = RobotFactory.create_random()
+#         robots.append(robot)
+#         print(f"Создан: {robot}")
+#
+#     # Сохраняем в JSON
+#     robots_data = []
+#     for robot in robots:
+#         robots_data.append({
+#             "name": robot.name,
+#             "model": robot.model,
+#             "energy": robot.energy_percentage
+#         })
+#
+#     with open("data/robots.json", "w", encoding="utf-8") as f:
+#         json.dump(robots_data, f, indent=2, ensure_ascii=False)
+#
+#     print(f"\nСохранено {len(robots)} роботов в data/robots.json")
+#
+#     # Читаем из JSON
+#     with open("data/robots.json", "r", encoding="utf-8") as f:
+#         loaded_data = json.load(f)
+#
+#     print("\nЗагруженные роботы:")
+#     for data in loaded_data:
+#         print(f"  - {data['name']} ({data['model']})")
+#
+# if __name__ == "__main__":
+#     main()
+#
+# Шаг 4: Создаём
+# requirements.txt
+# txt
+# # requirements.txt
+# # Основные зависимости
+# requests >= 2.28
+# .0
+# # Для разработки
+# pytest >= 7.0
+# .0
+# black >= 23.0
+# .0  # Форматирование кода
+# Шаг
+# 5: Работа
+# с
+# Git
+# bash
+# # Добавляем файлы
+# git
+# add.
+# git
+# status  # Проверяем, что добавилось
+#
+# # Создаём первый коммит
+# git
+# commit - m
+# "Initial commit: базовая структура проекта"
+#
+# # Создаём ветку для новой фичи
+# git
+# checkout - b
+# add - flying - robot
+#
+# # ... работаем над фичей ...
+#
+# # Коммитим изменения
+# git
+# add.
+# git
+# commit - m
+# "Добавлен класс FlyingRobot"
+#
+# # Возвращаемся в main и сливаем изменения
+# git
+# checkout
+# main
+# git
+# merge
+# add - flying - robot
+#
+# # Смотрим историю
+# git
+# log - -oneline - -graph
+
+
+
+
+#-----------------------------------------------------------------------------------------------------------#
+#----------------------------------------------------------------------------------------------------------#
+
+
+                                    #Homework A-1:
+# class Phone:
+#     def __init__(self, brand, color, storage):
+#         self.brand = brand
+#         self.color = color
+#         self.storage = storage
+#
+#     def __str__(self):
+#         return f"Brand {self.brand}. Color: {self.color}. Storage: {self.storage}."
+#
+#     def call(self):
+#         print("Calling Phone")
+#
+#     def send_message(self):
+#         print("Send Message")
+#
+# iphone1 = Phone('Samsung', 'white', '500gb')
+# iphone2 = Phone('Redmi', 'black', '256gb')
+#
+# print(iphone1)
+# print(iphone2)
+#
+# iphone1.call()
+# iphone2.call()
+#
+# iphone1.send_message()
+# iphone2.send_message()
+
+
+
+
+                                            #Homework A-2:
+# class Person:
+#     def __init__(self, password):
+#         self._password = password
+#
+#     def get_password(self):
+#         return self._password
+#
+# person1 = Person("0000")
+# print(person1.get_password())
+
+
+
+                                            #Homework A-3:
+# class Animal:
+#     def make_sound(self):
+#         pass
+#
+# class Dog:
+#     def make_sound(self):
+#         print('Woyf Woyf')
+#
+# class Cat:
+#     def make_sound(self):
+#         print('Meow Meow')
+#
+# Reks = Dog()
+# Reks.make_sound()
+#
+# Sasha = Cat()
+# Sasha.make_sound()
+
+
+
+
+                                        #Homework A-4:
+# class Car:
+#     def __init__(self, brand):
+#         self.brand = brand
+#
+#     def __str__(self):
+#         return f'Car: {self.brand}'
+#
+#     @staticmethod
+#     def info():
+#         return 'This class for car'
+#
+#     @classmethod
+#     def create_default(cls):
+#         return cls("BMW")
+#
+# car1 = Car("Audi")
+# print(car1)
+#
+# print(Car.info())
+#
+# car2 = Car.create_default()
+# print(car2)
+
+
+
+
+
+                                            #Homework A-5:
+# class BankAccount:
+#     def __init__(self, balance):
+#         self.balance = balance
+#
+#     def deposit(self, amount):
+#         self.balance += amount
+#
+#     def withdraw(self, amount):
+#         if amount <= self.balance:
+#             self.balance -= amount
+#         else:
+#             print('Not enough money!')
+#
+# account1 = BankAccount(100)
+# account2 = BankAccount(300)
+#
+# account1.deposit(100)
+# account2.deposit(50)
+#
+# account1.withdraw(15)
+# account2.withdraw(10)
+#
+# print('Balance account1:', account1.balance)
+# print('Balance account2:', account2.balance)
+
+
+                                                    #Homework A-6:
+# import sqlite3
+# conn = connection = sqlite3.connect("test.db")
+# cursor = conn.cursor()
+#
+# create_table_query = """
+# CREATE TABLE IF NOT EXISTS users (
+#     id INTEGER PRIMARY KEY,
+#     name TEXT,
+#     age INTEGER
+# )
+# """
+#
+# cursor.execute(create_table_query)
+# conn.commit()
+#
+# cursor.execute("INSERT INTO users (name, age) VALUES (?, ?)", ("Alice", 25))
+# cursor.execute("INSERT INTO users (name, age) VALUES (?, ?)", ("Bob", 30))
+# conn.commit()
+#
+# cursor.execute("SELECT * FROM users")
+# all_users = cursor.fetchall()
+#
+# for user in all_users:
+#     print(user)
+#
+# conn.close()
+
+
+
+
+                                            #Homework A-7:
+# import sqlite3
+# from pprint import pprint
+#
+# def create_tables(connection):
+#     connection.execute(""" DROP TABLE IF EXISTS employees """)
+#     connection.execute("""
+#     CREATE TABLE IF NOT EXISTS employees (
+#         id INTEGER PRIMARY KEY AUTOINCREMENT,
+#         name TEXT NOT NULL,
+#         age INTEGER DEFAULT 0,
+#         residence TEXT
+#     )
+#     """)
+#
+# def add_person(connection, name, age, residence):
+#     connection.execute(
+#         """
+#         INSERT INTO employees (name, age, residence)
+#         VALUES (?, ?, ?)
+#         """,
+#                        (name, age, residence))
+#     connection.commit()
+#
+#
+# def delete_person(connection, person_id):
+#     connection.execute(
+#         """
+#         DELETE FROM employees
+#         WHERE id = ?
+#         """,
+#         (person_id,))
+#     connection.commit()
+#
+#
+# def get_all_person(connection):
+#     results = connection.execute(
+#         "SELECT id, name FROM employees"
+#     )
+#     return results.fetchall()
+#
+#
+# def get_person(connection, person_id):
+#     results = connection.execute(
+#         """
+#         SELECT * FROM employees
+#         WHERE id = ?
+#         """,
+#                                  (person_id,))
+#     return results.fetchall()
+#
+#
+# def get_person_by_residence(connection, residence):
+#     results = connection.execute(
+#         """
+#         SELECT * FROM employees
+#         WHERE residence = ?
+#         ORDER BY age DESC
+#         """,
+#                                  (residence,))
+#     return results.fetchall()
+#
+# def change_person(connection, person_id, new_age, new_residence):
+#     connection.execute(
+#     """
+#     UPDATE employees SET age = ?, residence = ? WHERE id = ?
+#     """,
+#                         (new_age, new_residence, person_id))
+#     connection.commit()
+#
+#
+# if __name__ == '__main__':
+#     conn = sqlite3.connect('tables.db')
+#
+#     create_tables(conn)
+#     add_person(conn, 'Abdurahim', 18, '3mkr')
+#     add_person(conn, 'Alinur', 21, 'Filarmonia')
+#     add_person(conn, 'Kuluch', 21, 'Tokmok')
+#     add_person(conn, 'Shahnur', 26, 'Filarmonia')
+#     add_person(conn, 'Iris', 21, 'Orto-say')
+#
+#     delete_person(conn, 1)
+#
+#     pprint(get_all_person(conn))
+#     for person in get_all_person(conn):
+#         print(person)
+#
+#     print(get_person(conn, 2))
+#     pprint(get_person_by_residence(conn, 'Filarmonia'))
+#
+#     change_person(conn, 2, 29, 'Almaty')
+#     print(get_person(conn, 2))
+#
+#     conn.close()
+
+
+
+
+
+
+
+                                 # Homework A-8:
+# name = input("What is your name? : ")
+# age = int(input("How old are you? : "))
+# city = input("Where are you from? : ")
+# hobby = input("What do you do? : ")
+#
+# print(f'My name is {name} and i am {age} years old. I live in {city}. I am {hobby}.')
+
+
+
+                                                #Homework A-9:
+# age = int(input('How old are you? :'))
+#
+# if age < 17:
+#     print('don`t welcome')
+# elif age <= 18:
+#     print('I think you are old')
+# else:
+#     print('Welcome madam or man')
+
+
+
+                                            #Homework A-10:
+# password = input("Enter your password: ")
+# while  len(password) < 6:
+#     print("Password must be at least 6 characters long")
+#     password = input("Enter your password: ")
+#     print('Amazing password')
+
+
+
+
+
+                                        #Homework A-11:
+# songs = []
+# songs.append('Supermen')
+# songs.append('Good for you')
+# songs.append('Mala')
+# songs.append('Gata only')
+# songs.append('Ice baby')
+#
+# print('Playing songs:')
+# for track in songs:
+#     print(track)
+#
+# print('All songs:', len(songs))
+#
+# print('Only song:', songs[0])
+# print('End song:', songs[-1])
+
+
+
+
+
+                                                #Homework A-12:
+# user = {
+#     'name': 'Alinur',
+#     'age': 21,
+#     'city': 'Bishkek',
+#     'profession': 'Programmer'
+# }
+#
+# user['hobby'] = 'Programming'
+#
+# print('User cart: ')
+# for key, value in user.items():
+#     print(f'{key}: {value}')
+
+
+
+                                            #Homework A-13:
+# def add(a, b):
+#     return a + b
+#
+# def sub(a, b):
+#     return a - b
+#
+# def mul(a, b):
+#     return a * b
+#
+# def div(a, b):
+#     if b == 0:
+#         return 'Error'
+#     return a / b
+#
+# calculator1 = float(input('Enter number: '))
+# calculator2 = float(input('Enter number: '))
+# operations = input('Change operations (+, -, *, /): ')
+#
+# if operations == '+':
+#     result = add(calculator1, calculator2)
+# elif operations == '-':
+#     result = sub(calculator1, calculator2)
+# elif operations == '*':
+#     result = mul(calculator1, calculator2)
+# elif operations == '/':
+#     result = div(calculator1, calculator2)
+# else:
+#     result = 'Error'
+#
+# print('Result:', result)
+
+
+
+
+
+                                        #Homework A-14:
+# square = lambda x: x * x
+#
+# try:
+#     user_input = int(input("Enter a number: "))
+#     number = float(user_input)
+#
+#     result = square(number)
+#     print('Result: ', result)
+#
+# except ValueError:
+#     print("Please enter a number")
+
+
+
+
+
+                                        #Homework A-15:
+# class Character:
+#     def __init__(self, name, health):
+#         self.name = name
+#         self.health = health
+#
+#     def attack(self):
+#         print(f'{self.name} attacked {self.health} health')
+#
+# class Warrior(Character):
+#     def __init__(self, name, health, weapon):
+#         super().__init__(name, health)
+#         self.weapon = weapon
+#
+#
+#     def attack(self):
+#         print(f'{self.name} attacked with {self.weapon}')
+#
+#
+# hero1 = Character('Badang', 200)
+# hero2 = Warrior('Iks-Borg', 130, 'Ultimate')
+#
+# hero1.attack()
+# hero2.attack()
+
+
+
+
+
+
+
+                                        #Homework A-16:
+# class Animal:
+#     def __init__(self, energy):
+#         self._energy = energy
+#
+#     def make_sound(self):
+#          print('Animal makes sound!')
+#
+#
+# class Dog(Animal):
+#     def make_sound(self):
+#         print('Dog makes sound "Wof-Wof"!')
+#
+# class Cat(Animal):
+#     def make_sound(self):
+#         print('Cat makes sound "Meow-Meow"!')
+#
+#
+#
+# Reks = Dog(100)
+# Alisa = Cat(200)
+#
+# Reks.make_sound()
+# Alisa.make_sound()
+
+
+
+                                            #Homework A-17:
+# class Car:
+#     def __init__(self, brand, price):
+#         self.brand = brand
+#         self.price = price
+#
+#     def __str__(self):
+#         return f'Brand: {self.brand}. Price: {self.price}'
+#
+#     @classmethod
+#     def create_default(cls):
+#         return cls('Mers', 50000)
+#
+#     @staticmethod
+#     def salon_info():
+#         return 'Welcome autosalon Weenzox.62'
+#
+#
+# car1 = Car('BMW', 40000)
+# print(car1)
+#
+# default_car = Car.salon_info()
+# print(default_car)
+#
+# print(Car.salon_info())
+
+
+
+
+
+                                            #Homework A-18:
+# class BankAccount:
+#     def __init__(self, owner, balance):
+#         self.owner = owner
+#         self.balance = balance
+#
+#
+#     def deposit(self, amount):
+#         self.balance += amount
+#         print(f"{self.owner} deposited ${amount}")
+#
+#     def withdraw(self, amount):
+#         if amount > self.balance:
+#             print("You don't have enough money to withdraw")
+#         else:
+#             self.balance -= amount
+#             print(f"{self.owner} withdred ${amount}")
+#
+#     def show_balance(self):
+#         print(f"{self.owner} balance is ${self.balance}")
+#
+# account1 = BankAccount("Ali", 10000)
+# account2 = BankAccount("Bob", 1000)
+#
+# account1.deposit(1000)
+# account1.withdraw(600)
+# account1.show_balance()
+#
+# account2.deposit(300)
+# account2.withdraw(200)
+# account2.show_balance()
+
+
+
+
+                                        #Homework A-19:
+# numbers = [9, 35, 76, 28, 42, 73,]
+#
+# def min_value(nums):
+#     return min(nums)
+#
+# def max_value(nums):
+#     return max(nums)
+#
+# def average_value(nums):
+#     return sum(nums) / len(nums)
+#
+# def factorial(n):
+#     if n == 0 or n == 1:
+#         return 1
+#     else:
+#         return n * factorial(n - 1)
+#
+# print(numbers)
+# print(min_value(numbers))
+# print(max_value(numbers))
+# print(average_value(numbers))
+#
+# n = 5
+# print(factorial(n))
+
+
+
+
+
+                                        #Homework A-20:
+# import sqlite3
+# from pprint import pprint
+#
+#
+# def create_tables(connection):
+#     connection.execute("""DROP TABLE IF EXISTS users""")
+#     connection.execute("""
+#     CREATE TABLE IF NOT EXISTS users (
+#         id INTEGER PRIMARY KEY AUTOINCREMENT,
+#         name TEXT NOT NULL,
+#         age INTEGER DEFAULT 0
+#     )
+#     """)
+#
+# def add_users(connection, name, age):
+#     connection.execute(
+#     """
+#     INSERT INTO users (name, age)
+#     VALUES (?, ?)
+#     """,
+#         (name,age))
+#     connection.commit()
+#
+# def show_users(connection):
+#     results = connection.execute("SELECT * FROM users")
+#     return results.fetchall()
+#
+#
+# def get_user(connection, user_id):
+#     results = connection.execute(
+#         "SELECT * FROM users WHERE id = ?",
+#         (user_id,)
+#     )
+#     return results.fetchall()
+#
+#
+# def delete_user(connection, users_id):
+#     connection.execute(
+#     """
+#     DELETE FROM users WHERE id = ?
+#     """,
+#     (users_id,))
+#     connection.commit()
+#
+#
+#
+# def update_user(connection, user_id, new_name, new_age):
+#     connection.execute(
+#         "UPDATE users SET name = ?, age = ? WHERE id = ?",
+#         (new_name, new_age, user_id)
+#     )
+#     connection.commit()
+#
+#
+# if __name__ == '__main__':
+#     conn = sqlite3.connect('users.db')
+#
+#     create_tables(conn)
+#
+#     add_users(conn, "Ali", 25)
+#     add_users(conn, "Bek", 30)
+#     add_users(conn, "Aibek", 22)
+#
+#     pprint(show_users(conn))  # вывести всех пользователей
+#
+#     print(get_user(conn, 2))  # получить пользователя с ID 2
+#
+#     update_user(conn, 2, "Bekzhan", 31)  # обновляем данные пользователя с ID 2
+#     print(get_user(conn, 2))
+#
+#     delete_user(conn, 1)  # удаляем пользователя с ID 1
+#     pprint(show_users(conn))  # снова выводим всех пользователей
+#
+#     conn.close()
+
+
+
+
+
+                                        #Homework A-21:
+# import sqlite3
+# from pprint import pprint
+#
+#
+# def create_connection(connection):
+#     connection.execute("""DROP TABLE IF EXISTS users""")
+#     connection.execute(
+#     """
+#     CREATE TABLE IF NOT users (
+#     id INTEGER PRIMARY KEY AUTOINCREMENT,
+#     name TEXT NOT NULL
+#     )
+#     """)
+#
+#
+#     connection.execute("""
+#     CREATE TABLE IF NOT EXISTS orders (
+#         id INTEGER PRIMARY KEY AUTOINCREMENT,
+#         user_id INTEGER,
+#         product TEXT,
+#         price INTEGER,
+#         FOREIGN KEY (user_id) REFERENCES users(id)
+#     )
+#     """)
+#
+#     # VIEW для аналитики
+#     connection.execute("DROP VIEW IF EXISTS user_orders_stats")
+#     connection.execute("""
+#     CREATE VIEW user_orders_stats AS
+#     SELECT users.name, COUNT(orders.id) AS total_orders
+#     FROM users
+#     LEFT JOIN orders ON users.id = orders.user_id
+#     GROUP BY users.id
+#     """)
+#
+#     connection.commit()
+#
+#
+#
+# def add_
+#
+#
+# if __name__ == "__main__":
+#     conn = sqlite3.connect('shop.db')
+
+
+
+
+
+
+
+                                        #Homework A-22:
+# import flet as ft
+#
+# def anonymous(page: ft.Page):
+#     page.title = 'Anon page'
+#     page.padding = 25
+#     page.theme_mode = ft.ThemeMode.DARK
+#
+#
+#     text_anon = ft.Text(value='Anonymous', color=ft.Colors.WHITE)
+#
+#     name_anon = ft.TextField(label='Name')
+#     age_anon = ft.TextField(label='Age')
+#     city_anon = ft.TextField(label='City')
+#     ip_anon = ft.TextField(label='Enter IP...?')
+#
+#     result_text = ft.Text('')
+#
+#
+#     def show_profile(_):
+#         name = name_anon.value
+#         age = age_anon.value
+#         city = city_anon.value
+#         ip = ip_anon.value
+#
+#
+#         result_text.value = (f"Name: {name}, "
+#                              f"Age: {age}, "
+#                              f"City: {city},"
+#                              f" IP: {ip}")
+#         page.update()
+#
+#
+#     show_button = ft.ElevatedButton('Show Profile', on_click=show_profile)
+#
+#
+#     page.add(text_anon, name_anon, age_anon, city_anon, ip_anon, show_button, result_text)
+#
+# ft.app(target=anonymous)
+
+
+
+
+
+
+                                        #Homework 23:
+# import flet as ft
+#
+# def learning(page: ft.Page):
+#     page.title = 'Learning Page'
+#     page.theme_mode = ft.ThemeMode.DARK
+#
+#     text_learning = ft.Text(value=f'One text: {page.title}', color=ft.Colors.WHITE)
+#     text_simple = ft.TextField(label='Enter text...?')
+#
+#     def change_title(_):
+#         if text_simple.value.strip() == '':
+#             text_learning.value = '! Enter text?'
+#         else:
+#             page.title = text_simple.value
+#             text_learning.value = f"One text: {page.title}"
+#         page.update()
+#
+#     rename_button = ft.ElevatedButton('Edit text', on_click=change_title)
+#
+#
+#     page.add(
+#             text_learning,
+#             text_simple,
+#             rename_button
+#         )
+#
+# ft.app(target=learning)
+
+
+
+
+
+                                        #Homework A-24:
+# import flet as ft
+#
+# def home(page: ft.Page):
+#     page.title = 'Button mood'
+#     page.theme_mode = ft.ThemeMode.LIGHT
+#
+#     text_mood = ft.Text(value='My mood', color=ft.Colors.BLACK, size=20)
+#
+#     def set_happy(_):
+#         text_mood.value = 'My mood: 😄'
+#         page.update()
+#
+#     def set_simple(_):
+#         text_mood.value = 'My mood: 🙂'
+#         page.update()
+#
+#     def set_neutral(_):
+#         text_mood.value = 'My mood: 😐'
+#         page.update()
+#
+#     mood1_button = ft.IconButton(icon=ft.Icons.SENTIMENT_VERY_SATISFIED, on_click=set_happy)
+#     mood2_button = ft.IconButton(icon=ft.Icons.MOOD, on_click=set_simple)
+#     mood3_button = ft.IconButton(icon=ft.Icons.SENTIMENT_NEUTRAL, on_click=set_neutral)
+#
+#
+#     page.add(
+#         text_mood,
+#         mood1_button,
+#         mood2_button,
+#         mood3_button
+#     )
+#
+# ft.app(target=home)
+
+
+
+
+
+                                            #Homework A-25:
+# import flet as ft
+# import datetime
+# import os
+#
+# HISTORY_FILE = "history.txt"
+#
+#
+# def main(page: ft.Page):
+#     page.title = 'My first Flet app'
+#     page.theme_mode = ft.ThemeMode.LIGHT
+#
+#     text_hello = ft.Text(value="Привет!", color=ft.Colors.BLUE)
+#
+#     greeting_history = []
+#
+#     history_text = ft.Text("История приветствий:")
+#
+#     if os.path.exists(HISTORY_FILE):
+#         with open(HISTORY_FILE, "r", encoding="utf-8") as f:
+#             greeting_history.extend(
+#                 [line.strip() for line in f.readlines() if line.strip()]
+#             )
+#
+#         greeting_history[:] = greeting_history[-5:]
+#
+#         if greeting_history:
+#             history_text.value = "История приветствий:\n" + "\n".join(greeting_history)
+#
+#     def save_history():
+#         with open(HISTORY_FILE, "w", encoding="utf-8") as f:
+#             for item in greeting_history:
+#                 f.write(item + "\n")
+#
+#     def on_button_click(e):
+#         name = name_input.value.strip()
+#         current_time = datetime.datetime.now().strftime("%Y:%m:%d - %H:%M:%S")
+#
+#         if name:
+#             record = f"{current_time} - Здравствуйте, {name}!"
+#             text_hello.value = record
+#             text_hello.color = ft.Colors.GREEN
+#             name_input.value = ""
+#
+#             greeting_history.append(record)
+#             greeting_history[:] = greeting_history[-5:]
+#
+#             save_history()
+#             history_text.value = "История приветствий:\n" + "\n".join(greeting_history)
+#         else:
+#             text_hello.value = "Пожалуйста, введите имя!"
+#             text_hello.color = ft.Colors.RED
+#
+#         page.update()
+#
+#     def toggle_theme(e):
+#         if page.theme_mode == ft.ThemeMode.LIGHT:
+#             page.theme_mode = ft.ThemeMode.DARK
+#             theme_button.icon = ft.Icons.LIGHT_MODE
+#         else:
+#             page.theme_mode = ft.ThemeMode.LIGHT
+#             theme_button.icon = ft.Icons.DARK_MODE
+#         page.update()
+#
+#     favorite_names = []
+#     favorite_text = ft.Text("Любимые имена:")
+#
+#     def add_to_favorites(e):
+#         if greeting_history:
+#             last = greeting_history[-1]
+#             name = last.split(", ")[1].replace("!", "")
+#
+#             if name not in favorite_names:
+#                 favorite_names.append(name)
+#                 favorite_text.value = "Любимые имена:\n" + "\n".join(favorite_names)
+#                 page.update()
+#
+#     def delete_last_greeting(e):
+#         if greeting_history:
+#             greeting_history.pop()
+#             save_history()
+#
+#             if greeting_history:
+#                 history_text.value = "История приветствий:\n" + "\n".join(greeting_history)
+#             else:
+#                 history_text.value = "История приветствий:"
+#         else:
+#             text_hello.value = "История пуста!"
+#             text_hello.color = ft.Colors.RED
+#
+#         page.update()
+#
+#     def sort_history(e):
+#         if greeting_history:
+#             greeting_history.sort(key=lambda x: x.split(", ")[1])
+#             save_history()
+#             history_text.value = "История приветствий:\n" + "\n".join(greeting_history)
+#         else:
+#             text_hello.value = "История пуста!"
+#             text_hello.color = ft.Colors.RED
+#
+#         page.update()
+#
+#     name_input = ft.TextField(
+#         label="Введите ваше имя",
+#         on_submit=on_button_click
+#     )
+#
+#     send_button = ft.ElevatedButton(
+#         "ОТПРАВИТЬ",
+#         icon=ft.Icons.SEND,
+#         on_click=on_button_click
+#     )
+#
+#     theme_button = ft.IconButton(
+#         icon=ft.Icons.DARK_MODE,
+#         tooltip="День / Ночь",
+#         on_click=toggle_theme
+#     )
+#
+#     delete_button = ft.ElevatedButton(
+#         "Удалить последнее",
+#         icon=ft.Icons.DELETE,
+#         on_click=delete_last_greeting
+#     )
+#
+#     sort_button = ft.ElevatedButton(
+#         "Сортировать по алфавиту",
+#         icon=ft.Icons.SORT_BY_ALPHA,
+#         on_click=sort_history
+#     )
+#
+#     favorite_button = ft.ElevatedButton(
+#         "Добавить в избранное",
+#         on_click=add_to_favorites
+#     )
+#
+#     main_buttons = ft.Row(
+#         controls=[send_button, theme_button],
+#         spacing=10
+#     )
+#
+#     history_buttons = ft.Row(
+#         controls=[delete_button, sort_button],
+#         spacing=10
+#     )
+#
+#     page.add(
+#         text_hello,
+#         name_input,
+#         main_buttons,
+#         history_text,
+#         history_buttons,
+#         favorite_button,
+#         favorite_text
+#     )
+#
+#
+# ft.app(target=main)
+
+
+
+
+
+                                            #Homework A-26
+# import flet as ft
+#
+# def hw(page: ft.Page,):
+#     page.title = 'Homewor A-26'
+#     page.theme_mode = ft.ThemeMode.LIGHT
+#     page.vertical_alignment = ft.MainAxisAlignment.START
+#     page.scroll = ft.ScrollMode.AUTO
+#
+#
+#     text_history = ft.Text(value='My name is Alinur')
+#
+#     text_name = ft.TextField(label='Name')
+#     text_age = ft.TextField(label='Age')
+#     text_city = ft.TextField(label='City')
+#
+#     use_card = ft.Column(visible=False)
+#
+#     def show_text(e):
+#         text_history.visible = True
+#         page.update()
+#
+#
+#     def hide_text(e):
+#         text_history.visible = False
+#         page.update()
+#
+#
+#     def save_profyle(e):
+#         name = text_name.value.strip()
+#         age = text_age.value.strip()
+#         city = text_city.value.strip()
+#
+#         if not name or not age or not city:
+#             page.snack_bar = ft.SnackBar(ft.Text('Please fill in all fields!'))
+#             page.snack_bar.open = True
+#             page.update()
+#             return
+#
+#         if not age.isdigit():
+#             page.snack_bar = ft.SnackBar(ft.Text('Age must be a number!'))
+#             page.snack_bar.open = True
+#             page.update()
+#             return
+#
+#         use_card.controls = [
+#             ft.Text(f'Name: {name}'),
+#             ft.Text(f'Age: {age}'),
+#             ft.Text(f'City: {city}'),
+#         ]
+#         use_card.visible = True
+#         page.update()
+#
+#
+#     def clear_fields(e):
+#         text_name.value = ''
+#         text_age.value = ''
+#         text_city.value = ''
+#         page.update()
+#
+#
+#     def delete_card(e):
+#         use_card.visible = True
+#         page.update()
+#
+#
+#     show_button = ft.ElevatedButton('Show', on_click=show_text)
+#     hide_button = ft.ElevatedButton('Hide', on_click=hide_text)
+#
+#     save_button = ft.ElevatedButton('Save', on_click=save_profyle)
+#     clear_button = ft.TextButton('Clear', on_click=clear_fields)
+#     delete_button = ft.IconButton(ft.Icons.DELETE, on_click=delete_card)
+#
+#
+#     page.add(
+#         text_history,
+#              ft.Row([show_button, hide_button]),
+#         text_name,
+#         text_age,
+#         text_city,
+#         ft.Row([save_button, clear_button, delete_button]),
+#         ft.Divider(),
+#         use_card
+#     )
+#
+#
+# ft.app(target=hw)
+
+
+
+
+                                    #Homework A-27:
+# import flet as ft
+#
+# def hw27(page: ft.Page):
+#     page.title = 'Homework A-27'
+#     page.theme_mode = ft.ThemeMode.LIGHT
+#
+#     field = ft.TextField(label='Enter text...?')
+#
+#     hictory = []
+#
+#     list_col = ft.Column()
+#
+#     def add_text(e):
+#         text = field.value
+#
+#         if text == '':
+#             return
+#
+#         hictory.append(text)
+#
+#         list_col.controls.clear()
+#         for item in hictory:
+#             list_col.controls.append(ft.Text(item))
+#
+#         field.value = ''
+#         page.update()
+#
+#     add_button = ft.ElevatedButton('Add', on_click=add_text)
+#
+#     page.add(
+#         field,
+#         add_button,
+#         ft.Text("История:"),
+#         list_col
+#     )
+#
+# ft.app(target=hw27)
+
+
+
+                                        #Homework A-28:
+# import flet as ft
+#
+# def hw28(page: ft.Page):
+#     page.title = 'Homework A-28'
+#
+#     input_tx = ft.TextField(label='Enter text...?')
+#
+#     list_col = ft.Column()
+#
+#     def add_text(e):
+#         if input_tx.value == '':
+#             return
+#
+#         list_col.controls.append(ft.Text(input_tx.value))
+#
+#         input_tx.value = ''
+#         page.update()
+#
+#     add_button = ft.ElevatedButton('Add', on_click=add_text)
+#
+#     page.add(input_tx, list_col, add_button)
+#
+# ft.app(target=hw28)
+
+
+                                        #Homework A-29:
+# import flet as ft
+#
+# def hw29(page: ft.Page):
+#     page.title = 'Homework A-29'
+#
+#     input_tx = ft.TextField(label='Enter text...?')
+#
+#     history = []
+#
+#     list_col = ft.Column()
+#
+#     def add_tx(e):
+#         text = input_tx.value
+#         if text == '':
+#             return
+#
+#         history.append(text)
+#
+#         list_col.controls.clear()
+#         for index, item in enumerate(history):
+#             numbered_text = f'{index + 1}. {item}'
+#             list_col.controls.append(ft.Text(numbered_text))
+#
+#         input_tx.value = ""
+#         page.update()
+#
+#     add_button = ft.ElevatedButton('Add', on_click=add_tx)
+#
+#     page.add(input_tx,
+#              add_button,
+#              ft.Text("History:"),
+#              list_col
+# )
+#
+# ft.app(target=hw29)
+
+
+
+
+                                        #Homework A-30:
+import flet as ft
+
+def hw30(page: ft.Page):
+    page.title = 'Homework A-30'
+
+    input_tx = ft.TextField(label='Enter text...?')
+
+    history = []
+
+    list_col = ft.Column()
+
+    def refresh_list():
+        list_col.controls.clear()
+        for index, item in enumerate(history):
+
+            text_control = ft.Row([
+            ft.Text(f'{index + 1}. {item}'),
+            ft.IconButton(ft.Icons.DELETE, on_click=lambda e, i=index: delete_item(i))
+            ])
+            list_col.controls.append(text_control)
+        page.update()
+
+    def add_tx(e):
+        text = input_tx.value
+        if text == '':
+            return
+
+        history.append(text)
+        input_tx.value = ""
+        refresh_list()
+
+    add_button = ft.ElevatedButton('Add', on_click=add_tx)
+
+
+    def delete_item(index):
+        history.pop(index)
+        refresh_list()
+
+    def clear_history(e):
+        history.clear()
+        list_col.controls.clear()
+        page.update()
+
+    clear_button = ft.ElevatedButton('Clear History', on_click=clear_history)
+
+    buttons_row = ft.Row([add_button, clear_button], spacing=10)
+
+    page.add(input_tx,
+            buttons_row,
+             ft.Text("History:"),
+             list_col
+)
+
+ft.app(target=hw30)
